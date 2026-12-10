@@ -2,11 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>A Guild’s Tale press updates</title>
   <id>https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml</id>
-  <updated>2026-12-10T15:31:10Z</updated>
+  <updated>2026-12-10T15:38:54Z</updated>
   <author><name>Massassa Studio</name></author>
   <link rel="self" type="application/atom+xml" href="https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <entry>
+    <title>Attack now or guard? A 16-second look at A Guild’s Tale</title>
+    <id>https://puredalek.github.io/a-guilds-tale-press-kit/guard.html</id>
+    <updated>2026-12-10T15:38:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/guard.html"/>
+    <summary type="html">Each recruit gets one action. See how Guard buys Block and what happens when wounds carry into the next fight. Read the &lt;a href="https://www.patreon.com/massassastudio/posts/when-is-it-worth-177730528"&gt;free Patreon devlog&lt;/a&gt;.</summary>
+  </entry>
   <entry>
     <title>A Guild’s Tale press kit is available</title>
     <id>https://puredalek.github.io/a-guilds-tale-press-kit/</id>
