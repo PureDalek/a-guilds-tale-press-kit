@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>A Guild’s Tale press updates</title>
   <id>https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml</id>
-  <updated>2026-12-10T16:57:21Z</updated>
+  <updated>2026-12-10T18:18:19Z</updated>
   <subtitle>Gameplay clips and development updates for Massassa Studio’s turn-based tactics roguelite for Android.</subtitle>
   <category term="Indie games"/>
   <category term="Game development"/>
@@ -11,6 +11,16 @@
   <link rel="self" type="application/atom+xml" href="https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <entry xml:lang="ja">
+    <title>ホールド・ザ・ライン 日本語版 | A Guild’s Tale</title>
+    <link rel="alternate" type="text/html" hreflang="ja" href="https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line-japanese-community.html"/>
+    <id>https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line-japanese-community.html</id>
+    <published>2026-12-10T18:18:19Z</published>
+    <updated>2026-12-10T18:18:19Z</updated>
+    <category term="Browser games"/>
+    <category term="戦術パズル"/>
+    <summary type="html">2ラウンド以内に敵を倒し、新兵3人全員を生還させよう。&lt;a href="https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html?lang=ja"&gt;日本語で遊ぶ&lt;/a&gt;。制作の様子は&lt;a href="https://www.patreon.com/massassastudio"&gt;Patreonの無料開発日誌&lt;/a&gt;で公開しています。</summary>
+  </entry>
   <entry>
     <title>Hold the Line, a free A Guild’s Tale tactics puzzle</title>
     <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html"/>
