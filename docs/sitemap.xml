@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://puredalek.github.io/a-guilds-tale-press-kit/</loc></url>
-  <url><loc>https://puredalek.github.io/a-guilds-tale-press-kit/guard.html</loc></url>
+  <url>
+    <loc>https://puredalek.github.io/a-guilds-tale-press-kit/guard.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://puredalek.github.io/a-guilds-tale-press-kit/media/a-guilds-tale-attack-or-guard-poster.jpg</video:thumbnail_loc>
+      <video:title>Attack now or guard? | A Guild’s Tale</video:title>
+      <video:description>A 16-second look at how Guard buys Block in A Guild’s Tale, Massassa Studio’s turn-based tactics roguelite in invite-only Android closed alpha.</video:description>
+      <video:content_loc>https://puredalek.github.io/a-guilds-tale-press-kit/media/a-guilds-tale-attack-or-guard-web.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-10T15:39:33Z</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
