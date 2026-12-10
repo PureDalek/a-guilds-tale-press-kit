@@ -292,6 +292,7 @@ const puzzleUrl = gameUrl(language, isDaily, isDaily ? dailyDay : "");
 const patreonUrl = document.getElementById("patreon-link").href;
 const dailyBoard = isDaily ? createDailyBoard(dailyDay) : null;
 let battle = startBattle();
+let finishedDailyAttempts = 0;
 
 function startBattle() {
   return createBattle(dailyBoard?.party, dailyBoard?.foes);
@@ -468,9 +469,22 @@ function updateActions() {
 }
 
 sharePuzzle.addEventListener("click", async () => {
-  const invitation = battle.outcome === "win"
+  let invitation = battle.outcome === "win"
     ? localized("I kept all three recruits alive in Hold the Line. Can you?", "ホールド・ザ・ラインで新兵3人全員が生還。あなたも挑戦してみませんか？", "Salvé a los tres reclutas en Mantén la línea. ¿Puedes hacerlo tú?")
     : localized("Can you keep all three recruits alive in Hold the Line?", "ホールド・ザ・ラインで新兵3人全員を生還させられますか？", "¿Puedes salvar a los tres reclutas en Mantén la línea?");
+  if (isDaily && battle.outcome === "win") {
+    const dayLabel = document.getElementById("puzzle-date").textContent;
+    const attempts = localized(
+      finishedDailyAttempts === 1 ? "1 attempt" : finishedDailyAttempts + " attempts",
+      finishedDailyAttempts + "回",
+      finishedDailyAttempts === 1 ? "1 intento" : finishedDailyAttempts + " intentos"
+    );
+    invitation = localized(
+      "Hold the Line Daily · " + dayLabel + "\nSolved in " + attempts + ". All three recruits survived.",
+      "ホールド・ザ・ライン 今日のパズル · " + dayLabel + "\n" + attempts + "でクリア。新兵3人全員が生還しました。",
+      "Mantén la línea · Reto diario · " + dayLabel + "\nSalvé a los tres reclutas en " + attempts + "."
+    );
+  }
   const text = invitation + "\n\n" + localized("Free A Guild’s Tale devlogs: ", "A Guild’s Taleの無料開発日誌：", "Diario gratuito de A Guild’s Tale: ") + patreonUrl;
   const copy = invitation + "\n\n" + localized("Play the free puzzle: ", "無料で遊ぶ：", "Juega gratis: ") + puzzleUrl + "\n" +
     localized("Free devlogs: ", "無料開発日誌：", "Diario de desarrollo: ") + patreonUrl;
@@ -565,6 +579,7 @@ document.addEventListener("keydown", (event) => {
 resolve.addEventListener("click", () => {
   if (resolve.disabled) return;
   battle = resolveRound(battle);
+  if (isDaily && battle.outcome) finishedDailyAttempts += 1;
   render();
   if (battle.outcome) restart.focus();
   else lanes.querySelector("input:not(:disabled)")?.focus();
