@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>A Guild’s Tale press updates</title>
   <id>https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml</id>
-  <updated>2026-12-10T18:56:33Z</updated>
+  <updated>2026-12-10T21:04:45Z</updated>
   <subtitle>Gameplay clips and development updates for Massassa Studio’s turn-based tactics roguelite for Android.</subtitle>
   <category term="Indie games"/>
   <category term="Game development"/>
@@ -13,11 +13,25 @@
   <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <entry xml:lang="en">
+    <title>Where does Slash go in Hold the Line Daily?</title>
+    <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/where-slash-goes.html"/>
+    <id>https://puredalek.github.io/a-guilds-tale-press-kit/where-slash-goes.html</id>
+    <published>2026-12-10T20:53:00Z</published>
+    <updated>2026-12-10T20:53:00Z</updated>
+    <category term="Browser games"/>
+    <category term="Game development"/>
+    <category term="Turn-based tactics"/>
+    <summary type="html">Slash targets the living enemy straight across. If that lane is empty, the attack goes to the closest living enemy. A middle recruit will hit left if the enemies on both sides are equally close.</summary>
+    <content type="html">&lt;p&gt;Slash targets the living enemy straight across. If that lane is empty, the attack goes to the closest living enemy. A middle recruit will hit left if the enemies on both sides are equally close.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/media/hold-the-line/where-slash-goes.png&quot; alt=&quot;A recruit in the middle lane sends Slash to the left enemy when both enemies are equally close.&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html?challenge=daily&quot;&gt;Play Hold the Line Daily for free&lt;/a&gt; · &lt;a href=&quot;https://www.patreon.com/massassastudio&quot;&gt;Read the studio’s free Patreon devlogs&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry xml:lang="en">
     <title>Hold the Line Daily | A Guild’s Tale</title>
     <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line-daily-launch.html"/>
     <id>https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line-daily-launch.html</id>
     <published>2026-12-10T18:56:33Z</published>
-    <updated>2026-12-10T18:56:33Z</updated>
+    <updated>2026-12-10T21:04:45Z</updated>
     <category term="Browser games"/>
     <summary type="html">Three recruits, two rounds, one winning set of orders. &lt;a href="https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html?challenge=daily"&gt;Play the new tactics puzzle free every day&lt;/a&gt; and follow &lt;a href="https://www.patreon.com/massassastudio"&gt;our free devlogs on Patreon&lt;/a&gt;.</summary>
   </entry>
