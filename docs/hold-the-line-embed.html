@@ -1,0 +1,456 @@
+<!doctype html>
+<!-- Game-only partner embed. Source blob 191862be3fdf8730a900b1faa5a426c2bd193663. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the Line Daily | A Guild’s Tale</title>
+<meta name="description" content="Play a free daily tactics puzzle from A Guild’s Tale. Assign Slash or Guard to three recruits in fixed lanes and keep everyone alive for two rounds.">
+<meta property="og:title" content="Hold the Line | A Guild’s Tale">
+<meta property="og:description" content="Choose Slash or Guard for three recruits in fixed lanes. Keep everyone alive in this free two-round browser puzzle. A new board opens daily.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://puredalek.github.io/a-guilds-tale-press-kit/media/hold-the-line-cover.png">
+<link rel="canonical" href="https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html?challenge=daily">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="media/studio.webp" type="image/webp">
+<style>
+:root {
+  color-scheme: dark;
+  --forest: #141e1b;
+  --shadow: #202b25;
+  --ink: #242b22;
+  --ivory: #f8e9ca;
+  --sand: #dfcb9f;
+  --line: #b49357;
+  --rust: #802f2f;
+  --teal: #144d45;
+  --gold: #ffce73;
+  --heading: Georgia, "Times New Roman", serif;
+  --body: "Trebuchet MS", Verdana, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--ivory); font: 1rem/1.45 var(--body);
+  background: radial-gradient(ellipse at top, #354431 0%, var(--forest) 65%); }
+a { color: inherit; text-underline-offset: .18em; }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { width: min(100% - 1.5rem, 54rem); margin-inline: auto; }
+.brand strong { font: 700 1.2rem var(--heading); }
+.brand a { color: var(--sand); font-size: .9rem; }
+.intro { padding: clamp(1.1rem, 3vw, 2.2rem) 0 .95rem; }
+h1 { margin: 0 0 .3rem; font: 700 clamp(2.5rem, 7vw, 5rem)/.95 var(--heading); letter-spacing: -.045em; }
+.intro p { margin: 0; color: var(--sand); }
+.field {
+  position: relative; isolation: isolate;
+  background: var(--shadow); border: 1px solid var(--line); border-radius: .7rem;
+  padding: clamp(.55rem, 2vw, 1.15rem);
+}
+.field::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(180deg, #17221eae, #17221ede),
+    url("media/combat-three-lanes.png") 99% 49% / 400% 300%;
+}
+.field-header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .55rem; }
+.field-header h2, .field-header p { margin: 0; }
+.field-header h2 { font: 700 clamp(1rem, 4vw, 1.35rem) var(--heading); white-space: nowrap; }
+.field-header p { color: var(--ivory); font-size: clamp(.73rem, 2.75vw, .92rem); text-align: right; }
+.lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.32rem, 1.4vw, .8rem); }
+.lane { min-width: 0; display: grid; grid-template-rows: auto auto auto; align-content: start; gap: .35rem; }
+.lane h3 { margin: 0; font-size: .78rem; color: var(--sand); text-align: center; }
+.unit { min-width: 0; padding: .2rem; background: var(--ivory); color: var(--ink); border-radius: .35rem; border: 1px solid var(--line); }
+.unit.enemy { border-color: #cc8773; background: #f1d3b7; }
+.unit.down .portrait { opacity: .53; filter: saturate(0); }
+.portrait { aspect-ratio: 172 / 124; max-height: 122px; border-radius: .2rem; background: var(--shadow) url("media/combat-three-lanes.png") no-repeat;
+  background-size: 1116.3% 871%; }
+.kestrel .portrait { background-position: 30.75% 35%; }
+.cora .portrait { background-position: 48.9% 35%; }
+.aster .portrait { background-position: 49% 12.4%; }
+.etta .portrait { background-position: 31.9% 58.1%; }
+.jory .portrait { background-position: 32.2% 80.5%; }
+.gale .portrait { background-position: 67.3% 57.5%; }
+.readout { padding: .18rem .2rem .15rem; }
+.name { margin: 0; font-size: clamp(.65rem, 2.55vw, 1.05rem); font-weight: 800; overflow-wrap: anywhere; }
+.stats { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--teal);
+  font-size: clamp(.65rem, 2.3vw, .84rem); line-height: 1.25; font-weight: 800; }
+.enemy .stats { color: var(--rust); }
+.orders { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: .18rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.orders legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.order { position: relative; min-width: 0; }
+.order input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.order span { min-height: 2.75rem; padding: .2rem .18rem; outline-offset: 2px; display: grid; place-content: center;
+  justify-items: center; border: 1px solid var(--line); border-radius: .25rem; background: var(--shadow);
+  color: var(--ivory); font-size: clamp(.68rem, 2.35vw, .88rem); line-height: 1.16; cursor: pointer; }
+.order input:checked + span { background: var(--teal); border-color: var(--gold); font-weight: 800; }
+.order input:checked + span::after { content: "✓"; position: absolute; top: .15rem; right: .25rem; color: var(--gold); font-size: .7rem; }
+.order input:focus-visible + span { outline: 3px solid var(--gold); }
+.order input:disabled + span { opacity: .65; cursor: default; }
+.order small { font-size: .7rem; }
+.action-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; padding-top: .9rem; }
+.primary, .secondary, .primary-link { min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .3rem;
+  background: var(--teal); color: var(--ivory); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; }
+.secondary { background: var(--shadow); }
+button:disabled { opacity: .64; cursor: default; }
+.primary:not(:disabled):hover, .secondary:not(:disabled):hover, .primary-link:hover { background: var(--sand); color: var(--ink); }
+.result { margin: .75rem 0 .2rem; font-weight: 700; }
+.result[data-kind="win"] { color: #b9f5d5; }
+.result[data-kind="loss"] { color: #ffb7a4; }
+.details { margin-top: .45rem; font-size: .94rem; color: var(--sand); }
+.details summary { cursor: pointer; padding-block: .28rem; width: fit-content; }
+.details p { margin: .2rem 0; }
+.details ol { margin: .25rem 0 0; padding-left: 1.5rem; }
+#result-links:not(:empty) { margin-top: .65rem; }
+#share-puzzle[hidden], .share-text[hidden] { display: none; }
+@media (min-width: 650px) {
+  .unit { display: grid; grid-template-columns: minmax(0, 61%) minmax(0, 1fr); align-items: center; gap: .4rem; }
+  .portrait { width: 100%; max-height: none; }
+  .name { font-size: .94rem; }
+  .stats { display: grid; gap: .18rem; padding-top: .3rem; }
+}
+@media (max-width: 420px) {
+  .field { padding-inline: .35rem; }
+  .order span { min-height: 2.85rem; }
+  .order input:checked + span::after { right: .12rem; font-size: .64rem; }
+}
+.puzzle-mode { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; margin-top: .5rem; }
+.puzzle-mode[hidden], .puzzle-mode [hidden] { display: none; }
+.puzzle-mode time { font-weight: 700; color: var(--accent, #eace9a); }
+:lang(ja) .name { overflow-wrap: anywhere; }
+html[lang=fr] .intro h1 { font-size: clamp(2.1rem, 6vw, 4rem); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="intro">
+    <h1 data-ja="ホールド・ザ・ライン" data-es="Mantén la línea" data-fr="Tenir la ligne">Hold the Line</h1>
+    <p data-ja="2ラウンド以内に敵を倒し、新兵3人全員を生還させよう。" data-es="Derrota al enemigo en dos rondas y mantén con vida a los tres reclutas." data-fr="Battez les ennemis en deux tours et gardez les trois recrues en vie.">Defeat the enemy in two rounds. Keep all three recruits alive.</p>
+    <div class="puzzle-mode" id="puzzle-mode" hidden>
+      <time id="puzzle-date" hidden></time>
+    </div>
+  </div>
+  <section class="field" aria-label="Three-lane battlefield" data-ja-label="3つの列に分かれた戦場" data-es-label="Campo de batalla de tres carriles" data-fr-label="Champ de bataille à trois lignes">
+    <div class="field-header">
+      <h2 id="round">Round 1 of 2</h2>
+      <p data-ja="上段：敵　下段：味方" data-es="Enemigos arriba · Aliados abajo" data-fr="Ennemis en haut · Alliés en bas">Enemies above · Allies below</p>
+    </div>
+    <div class="lanes" id="lanes"></div>
+    <div class="action-bar">
+      <button type="button" class="primary" id="resolve" data-ja="ラウンドを進める" data-es="Resolver ronda" data-fr="Résoudre le tour" disabled>Resolve round</button>
+      <button type="button" class="secondary" id="restart" data-ja="やり直す" data-es="Reiniciar" data-fr="Recommencer" disabled>Restart</button>
+    </div>
+    <p class="result" id="result" role="status" aria-live="polite">Choose one order for each recruit.</p>
+    <details class="details" id="battle-log" hidden>
+      <summary data-ja="戦闘の記録" data-es="Resumen de la ronda" data-fr="Compte rendu du tour">Round recap</summary>
+      <ol id="events"></ol>
+    </details>
+    <details class="details">
+      <summary data-ja="遊び方" data-es="Cómo jugar" data-fr="Comment jouer">How to play</summary>
+      <p data-ja="新兵はそれぞれの列にとどまります。新兵ごとに斬撃か防御を選び、ラウンドを進めます。味方が左から順に行動し、その後に敵が行動します。" data-es="Cada recluta permanece en su carril. Elige Atacar o Defender para cada uno y resuelve la ronda. Tu compañía actúa primero, de izquierda a derecha." data-fr="Chaque recrue reste sur sa ligne. Choisissez Frapper ou Parer pour chacune, puis résolvez le tour. Vos recrues agissent en premier, de gauche à droite.">Each recruit stays in their lane. Choose Slash or Guard for each, then resolve the round. Your company acts first, from left to right.</p>
+      <p data-ja="斬撃は同じ列の敵を狙います。その列に敵がいなければ、最も近い敵を狙います。同じ距離なら左が優先です。防御はそのラウンド中に受けるダメージを最大3軽減します。" data-es="Atacar apunta al enemigo del mismo carril o al más cercano si el carril está vacío. Si hay empate, se elige el de la izquierda. Defender absorbe hasta 3 puntos de daño durante esa ronda." data-fr="Frapper vise l’ennemi de la même ligne. Si elle est vide, la recrue vise l’ennemi le plus proche. À distance égale, elle vise à gauche. Parer absorbe jusqu’à 3 points de dégâts pendant le tour.">Slash hits the enemy in the same lane, or the closest enemy if that lane is empty. Ties go left. Guard absorbs up to 3 damage that round.</p>
+      <p data-ja="キーボード操作：Enterで最初の新兵を選択し、Zで斬撃、Xで防御。3人分の指示を選んだらEnterでラウンドを進めます。" data-es="Teclado: pulsa Enter para seleccionar al primer recluta. Usa Z para atacar o X para defender. Cuando hayas dado las tres órdenes, pulsa Enter para resolver la ronda." data-fr="Au clavier, appuyez sur Entrée pour sélectionner la première recrue. Utilisez Z pour frapper et X pour parer. Après les trois ordres, appuyez sur Entrée pour résoudre le tour.">Keyboard: press Enter to focus the first recruit. Press Z for Slash or X for Guard. After all three orders, press Enter to resolve.</p>
+    </details>
+    <noscript><p>Enable JavaScript to play. / 遊ぶにはJavaScriptを有効にしてください。 / Activa JavaScript para jugar. / Activez JavaScript pour jouer.</p></noscript>
+  </section>
+  </main>
+<script>
+const parameters = new URLSearchParams(location.search);
+const requestedLanguage = parameters.get("lang");
+const language = ["ja", "es", "fr"].includes(requestedLanguage) ? requestedLanguage : "en";
+const localized = (english, japanese, spanish = english, french = english) => {
+  switch (language) {
+    case "ja": return japanese;
+    case "es": return spanish;
+    case "fr": return french;
+    default: return english;
+  }
+};
+const gameTitle = localized("Hold the Line | A Guild’s Tale", "ホールド・ザ・ライン | A Guild’s Tale", "Mantén la línea | A Guild’s Tale", "Tenir la ligne | A Guild’s Tale");
+
+if (language !== "en") {
+  document.documentElement.lang = language;
+  document.title = gameTitle;
+  for (const element of document.querySelectorAll("[data-" + language + "]")) {
+    element.textContent = element.dataset[language];
+  }
+  for (const element of document.querySelectorAll("[data-" + language + "-label]")) {
+    element.setAttribute("aria-label", element.dataset[language + "Label"]);
+  }
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const launchDay = "2026-12-10";
+const isDaily = true;
+const requestedDay = parameters.get("day") || "";
+const parsedDay = new Date(requestedDay + "T00:00:00Z");
+const validDay = Number.isFinite(parsedDay.valueOf()) &&
+  parsedDay.toISOString().slice(0, 10) === requestedDay &&
+  requestedDay >= launchDay && requestedDay <= today;
+const dailyDay = validDay ? requestedDay : today;
+const shareTitle = isDaily ? localized(
+  "Hold the Line Daily | A Guild’s Tale",
+  "ホールド・ザ・ライン 今日のパズル | A Guild’s Tale",
+  "Mantén la línea · Reto diario | A Guild’s Tale",
+  "Tenir la ligne · Défi du jour | A Guild’s Tale"
+) : gameTitle;
+
+document.title = shareTitle;
+document.querySelector(".intro h1").textContent = localized("Hold the Line Daily", "ホールド・ザ・ライン 今日のパズル", "Mantén la línea · Reto diario", "Tenir la ligne · Défi du jour");
+const date = document.getElementById("puzzle-date");
+date.dateTime = dailyDay;
+date.textContent = new Intl.DateTimeFormat(language, {dateStyle: "long", timeZone: "UTC"}).format(new Date(dailyDay + "T00:00:00Z"));
+date.hidden = false;
+document.getElementById("puzzle-mode").hidden = false;
+
+const roundsAllowed = 2;
+const guardAmount = 3;
+const recruits = [
+  { name: localized("Etta Flint", "エッタ・フリント"), portrait: "etta", hp: 2, maxHp: 6, attack: 3 },
+  { name: localized("Jory Flint", "ジョリー・フリント"), portrait: "jory", hp: 7, maxHp: 7, attack: 5 },
+  { name: localized("Gale Flint", "ゲイル・フリント"), portrait: "gale", hp: 4, maxHp: 4, attack: 3 }
+];
+const enemies = [
+  { name: localized("Kestrel Ashen", "ケストレル・アッシェン"), portrait: "kestrel", hp: 5, maxHp: 5, attack: 4 },
+  { name: localized("Cora Bright", "コーラ・ブライト"), portrait: "cora", hp: 5, maxHp: 5, attack: 3 },
+  { name: localized("Aster Flint", "アスター・フリント"), portrait: "aster", hp: 3, maxHp: 3, attack: 7 }
+];
+const lanes = document.getElementById("lanes");
+const roundLabel = document.getElementById("round");
+const resolve = document.getElementById("resolve");
+const restart = document.getElementById("restart");
+const result = document.getElementById("result");
+const battleLog = document.getElementById("battle-log");
+const events = document.getElementById("events");
+const dailyBoard = isDaily ? createDailyBoard(dailyDay) : null;
+let battle = startBattle();
+
+function startBattle() {
+  return createBattle(dailyBoard?.party, dailyBoard?.foes);
+}
+
+function createBattle(party = recruits, foes = enemies) {
+  return {
+    party: party.map((unit) => ({ ...unit, block: 0 })),
+    foes: foes.map((unit) => ({ ...unit, block: 0 })),
+    orders: recruits.map(() => null),
+    round: 1,
+    outcome: "",
+    log: [],
+    message: localized("Choose one order for each recruit.", "新兵ごとに行動を1つ選んでください。", "Elige una orden para cada recluta.", "Choisissez un ordre pour chaque recrue.")
+  };
+}
+
+function nearestOpponent(team, lane) {
+  let target = null;
+  let distance = Infinity;
+  for (const [index, unit] of team.entries()) {
+    const away = Math.abs(index - lane);
+    if (unit.hp > 0 && away < distance) {
+      distance = away;
+      target = unit;
+    }
+  }
+  return target;
+}
+
+function attack(attacker, defenders, lane, log) {
+  const target = nearestOpponent(defenders, lane);
+  if (!target) return;
+  const blocked = Math.min(attacker.attack, target.block);
+  const damage = Math.min(attacker.attack - blocked, target.hp);
+  target.hp -= damage;
+  target.block -= blocked;
+  let line = localized(
+    attacker.name + " hit " + target.name + " for " + damage + ".",
+    attacker.name + "は" + target.name + "に" + damage + "ダメージ。", attacker.name + " infligió " + damage + " de daño a " + target.name + ".",
+    attacker.name + " inflige " + damage + " points de dégâts à " + target.name + "."
+  );
+  if (blocked) line += localized(" " + target.name + " blocked " + blocked + ".", target.name + "はダメージを" + blocked + "軽減。", " " + target.name + " bloqueó " + blocked + " de daño.", " " + target.name + " bloque " + blocked + " points de dégâts.");
+  if (!target.hp) line += localized(" " + target.name + " fell.", target.name + "は戦闘不能。", " " + target.name + " cayó.", " " + target.name + " tombe au combat.");
+  log.push(line);
+}
+
+function resolveRound(state) {
+  const party = state.party.map((unit) => ({ ...unit, block: 0 }));
+  const foes = state.foes.map((unit) => ({ ...unit, block: 0 }));
+  const log = [];
+
+  for (const [lane, recruit] of party.entries()) {
+    if (state.orders[lane] === "guard") {
+      recruit.block = guardAmount;
+      log.push(localized(recruit.name + " gained " + guardAmount + " Block.", recruit.name + "はブロックを" + guardAmount + "獲得。", recruit.name + " ganó " + guardAmount + " de bloqueo.", recruit.name + " gagne " + guardAmount + " points de garde."));
+    } else {
+      attack(recruit, foes, lane, log);
+    }
+  }
+  for (const [lane, foe] of foes.entries()) {
+    if (foe.hp > 0) attack(foe, party, lane, log);
+  }
+
+  const loss = party.find((unit) => unit.hp === 0);
+  const enemiesRemain = foes.some((unit) => unit.hp > 0);
+  const next = { ...state, party, foes, log };
+
+  if (loss) {
+    next.outcome = "loss";
+    next.message = localized(
+      loss.name + " fell. Restart to try a different set of orders.",
+      loss.name + "が戦闘不能。やり直して別の指示を試してください。", loss.name + " cayó. Reinicia para probar otras órdenes.",
+      loss.name + " est tombé au combat. Recommencez pour essayer d’autres ordres."
+    );
+  } else if (!enemiesRemain) {
+    next.outcome = "win";
+    next.message = localized("Line held. All three recruits survived.", "防衛成功。新兵3人全員が生還しました。", "¡Línea defendida! Los tres reclutas sobrevivieron.", "La ligne a tenu. Les trois recrues ont survécu.");
+  } else if (state.round === roundsAllowed) {
+    next.outcome = "loss";
+    next.message = localized("Time ran out. Restart to find a way through in two rounds.", "2ラウンドが終了。やり直して別の作戦を試してください。", "Se acabaron las dos rondas. Reinicia para probar otra estrategia.", "Les deux tours sont terminés. Recommencez pour essayer une autre stratégie.");
+  } else {
+    next.round += 1;
+    next.orders = recruits.map(() => null);
+    next.message = localized("Round 2. Pick your final orders.", "第2ラウンド。最後の指示を選んでください。", "Ronda 2. Elige tus últimas órdenes.", "Tour 2. Choisissez vos derniers ordres.");
+  }
+  return next;
+}
+
+function createDailyBoard(day) {
+  const dayNumber = Date.parse(day + "T00:00:00Z") / 86400000;
+  let seed = Math.imul(dayNumber ^ 0x51f15e, 2654435761) >>> 0;
+  const randomInt = (min, max) => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return min + Math.floor((seed / 4294967296) * (max - min + 1));
+  };
+  const orders = Array.from({ length: 8 }, (_, order) =>
+    [0, 1, 2].map((lane) => (order & (1 << lane)) ? "guard" : "slash"));
+
+  for (let attempt = 0; attempt < 512; attempt += 1) {
+    const party = recruits.map((unit, lane) => {
+      // Alternating the left recruit’s HP parity guarantees a different board the next day.
+      const hp = lane === 0 ? 2 * randomInt(1, 3) + dayNumber % 2 : randomInt(2, 7);
+      return { ...unit, hp, maxHp: Math.max(hp, unit.maxHp), attack: randomInt(2, 5) };
+    });
+    const foes = enemies.map((unit) => {
+      const hp = randomInt(2, 7);
+      return { ...unit, hp, maxHp: hp, attack: randomInt(2, 7) };
+    });
+    const board = createBattle(party, foes);
+
+    // The game’s own resolver must find exactly one winning sequence, with a Guard on turn one.
+    let wins = 0;
+    let startsWithGuard = false;
+    for (const first of orders) {
+      const secondRound = resolveRound({ ...board, orders: first });
+      if (secondRound.outcome === "win") {
+        wins = 2;
+        break;
+      }
+      if (secondRound.outcome) continue;
+      for (const second of orders) {
+        if (resolveRound({ ...secondRound, orders: second }).outcome === "win") {
+          wins += 1;
+          startsWithGuard = first.includes("guard");
+        }
+        if (wins > 1) break;
+      }
+      if (wins > 1) break;
+    }
+    if (wins === 1 && startsWithGuard) return board;
+  }
+
+  return createBattle();
+}
+
+function unitCard(unit, side) {
+  const status = unit.hp > 0 ? unit.hp + "/" + unit.maxHp + localized(" HP", " HP", " HP", " PV") : localized("Fallen", "戦闘不能", "Caído", "Hors combat");
+  return '<div class="unit ' + side + ' ' + unit.portrait + (unit.hp ? "" : " down") + '">' +
+    '<div class="portrait" aria-hidden="true"></div><div class="readout">' +
+    '<p class="name">' + unit.name + '</p><p class="stats"><span>' + status +
+    '</span><span>' + unit.attack + localized(' ATK', ' 攻撃', ' ATQ', ' ATQ') + '</span></p></div></div>';
+}
+
+function orderControl(lane, type, points) {
+  const selected = battle.orders[lane] === type ? " checked" : "";
+  const locked = battle.outcome ? " disabled" : "";
+  const label = type === "slash" ? localized("Slash", "斬撃", "Atacar", "Frapper") : localized("Guard", "防御", "Defender", "Parer");
+  return '<label class="order"><input type="radio" name="order-' + lane + '" value="' + type +
+    '" data-lane="' + lane + '"' + selected + locked + '><span>' + label + '<small>' + points + '</small></span></label>';
+}
+
+function render() {
+  const laneNames = localized(["Left lane", "Middle lane", "Right lane"], ["左列", "中央", "右列"], ["Izquierda", "Centro", "Derecha"], ["Gauche", "Centre", "Droite"]);
+  lanes.innerHTML = battle.party.map((unit, lane) => '<section class="lane"><h3>' + laneNames[lane] + '</h3>' +
+    unitCard(battle.foes[lane], "enemy") + unitCard(unit, "ally") +
+    '<fieldset class="orders"><legend>' + localized('Order for ' + unit.name, unit.name + 'への指示', 'Orden para ' + unit.name, 'Ordre pour ' + unit.name) + '</legend>' +
+    orderControl(lane, "slash", unit.attack) + orderControl(lane, "guard", "+" + guardAmount) + '</fieldset></section>').join("");
+  roundLabel.textContent = localized("Round " + battle.round + " of " + roundsAllowed, "第" + battle.round + "ラウンド / 全" + roundsAllowed + "ラウンド", "Ronda " + battle.round + " de " + roundsAllowed, "Tour " + battle.round + " sur " + roundsAllowed);
+  result.textContent = battle.message;
+  result.dataset.kind = battle.outcome;
+  events.replaceChildren(...battle.log.map((event) => {
+    const item = document.createElement("li");
+    item.textContent = event;
+    return item;
+  }));
+  battleLog.hidden = !battle.log.length;
+  battleLog.open = false;
+  updateActions();
+}
+
+function updateActions() {
+  resolve.disabled = Boolean(battle.outcome) || !battle.orders.every(Boolean);
+  restart.disabled = !battle.log.length && !battle.orders.some(Boolean);
+}
+
+lanes.addEventListener("change", (event) => {
+  const { lane } = event.target.dataset;
+  if (lane === undefined || battle.outcome) return;
+  battle.orders[Number(lane)] = event.target.value;
+  updateActions();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (battle.outcome || event.defaultPrevented || event.repeat ||
+      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+
+  const target = event.target;
+  const radio = target.closest("input[data-lane]");
+  if (!radio && target.closest("a, button, input, textarea, select, summary, [contenteditable]")) return;
+
+  const key = event.key.toLowerCase();
+  if (!radio) {
+    if (key !== "enter") return;
+    event.preventDefault();
+    const nextLane = battle.orders.indexOf(null);
+    const nextOrder = lanes.querySelector('input[data-lane="' + nextLane + '"]');
+    (nextOrder || resolve).focus();
+    return;
+  }
+
+  const order = key === "z" ? "slash" : key === "x" ? "guard" : null;
+  if (!order && key !== "enter") return;
+
+  event.preventDefault();
+  const choice = order
+    ? lanes.querySelector('input[data-lane="' + radio.dataset.lane + '"][value="' + order + '"]')
+    : radio;
+  choice.click();
+  const nextLane = battle.orders.indexOf(null);
+  const nextOrder = lanes.querySelector('input[data-lane="' + nextLane + '"]');
+  (nextOrder || resolve).focus();
+});
+
+resolve.addEventListener("click", () => {
+  if (resolve.disabled) return;
+  battle = resolveRound(battle);
+  render();
+  if (battle.outcome) restart.focus();
+  else lanes.querySelector("input:not(:disabled)")?.focus();
+});
+
+restart.addEventListener("click", () => {
+  battle = startBattle();
+  render();
+  lanes.querySelector("input:not(:disabled)")?.focus();
+});
+
+render();
+</script>
+</body>
+</html>
