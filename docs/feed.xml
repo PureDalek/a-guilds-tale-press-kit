@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>A Guild’s Tale press updates</title>
+  <id>https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml</id>
+  <updated>2026-12-10T15:31:10Z</updated>
+  <author><name>Massassa Studio</name></author>
+  <link rel="self" type="application/atom+xml" href="https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/"/>
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <entry>
+    <title>A Guild’s Tale press kit is available</title>
+    <id>https://puredalek.github.io/a-guilds-tale-press-kit/</id>
+    <updated>2026-12-10T15:31:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/"/>
+    <summary type="html">A Guild’s Tale is Massassa Studio’s turn-based tactics roguelite in invite-only Android closed alpha. Watch the showcase, download the Android screenshots and fact sheet, and follow the &lt;a href="https://www.patreon.com/massassastudio"&gt;public devlogs on Patreon&lt;/a&gt;.</summary>
+  </entry>
+</feed>
