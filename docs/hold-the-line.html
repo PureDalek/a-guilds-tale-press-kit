@@ -101,6 +101,11 @@ button:disabled { opacity: .64; cursor: default; }
 .details ol { margin: .25rem 0 0; padding-left: 1.5rem; }
 .footer { padding: 1.2rem 0 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
 .footer a:not(.primary-link) { color: var(--sand); }
+.share-tools { flex-basis: 100%; }
+.share-feedback { margin: .3rem 0; color: var(--sand); }
+.share-feedback:empty { margin: 0; }
+.share-text { display: block; width: 100%; min-height: 8rem; margin-top: .35rem; font: inherit; }
+#share-puzzle[hidden], .share-text[hidden] { display: none; }
 @media (min-width: 650px) {
   .unit { display: grid; grid-template-columns: minmax(0, 61%) minmax(0, 1fr); align-items: center; gap: .4rem; }
   .portrait { width: 100%; max-height: none; }
@@ -147,9 +152,14 @@ button:disabled { opacity: .64; cursor: default; }
     <noscript><p>Enable JavaScript to play the puzzle.</p></noscript>
   </section>
   <footer class="footer">
-    <a class="primary-link" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Follow free on Patreon</a>
+    <a class="primary-link" id="patreon-link" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Follow free on Patreon</a>
     <a href="burning-granary.html" target="_blank" rel="noopener">Try the Burning Granary encounter</a>
     <a href="https://randomwebgame.com/" target="_blank" rel="noopener">Play a random web game</a>
+    <button type="button" class="secondary" id="share-puzzle" hidden>Share puzzle</button>
+    <div class="share-tools" id="share-tools" hidden>
+      <p class="share-feedback" id="share-feedback" role="status"></p>
+      <textarea class="share-text" id="share-text" aria-label="Puzzle and Patreon links to share" readonly hidden></textarea>
+    </div>
   </footer>
 </main>
 <script>
@@ -172,6 +182,12 @@ const restart = document.getElementById("restart");
 const result = document.getElementById("result");
 const battleLog = document.getElementById("battle-log");
 const events = document.getElementById("events");
+const sharePuzzle = document.getElementById("share-puzzle");
+const shareTools = document.getElementById("share-tools");
+const shareFeedback = document.getElementById("share-feedback");
+const shareText = document.getElementById("share-text");
+const puzzleUrl = document.querySelector('link[rel="canonical"]').href;
+const patreonUrl = document.getElementById("patreon-link").href;
 let battle = startBattle();
 
 function startBattle() {
@@ -275,6 +291,7 @@ function render() {
   roundLabel.textContent = "Round " + battle.round + " of " + roundsAllowed;
   result.textContent = battle.message;
   result.dataset.kind = battle.outcome;
+  sharePuzzle.textContent = battle.outcome === "win" ? "Share your win" : "Share puzzle";
   events.replaceChildren(...battle.log.map((event) => {
     const item = document.createElement("li");
     item.textContent = event;
@@ -289,6 +306,39 @@ function updateActions() {
   resolve.disabled = Boolean(battle.outcome) || !battle.orders.every(Boolean);
   restart.disabled = !battle.log.length && !battle.orders.some(Boolean);
 }
+
+sharePuzzle.addEventListener("click", async () => {
+  const invitation = battle.outcome === "win"
+    ? "I kept all three recruits alive in Hold the Line. Can you?"
+    : "Can you keep all three recruits alive in Hold the Line?";
+  const text = invitation + "\n\nFree A Guild’s Tale devlogs: " + patreonUrl;
+  const copy = invitation + "\n\nPlay the free puzzle: " + puzzleUrl + "\nFree devlogs: " + patreonUrl;
+  shareText.hidden = true;
+  shareFeedback.textContent = "";
+  shareTools.hidden = true;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Hold the Line | A Guild’s Tale", text, url: puzzleUrl });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+
+  shareTools.hidden = false;
+  try {
+    await navigator.clipboard.writeText(copy);
+    shareFeedback.textContent = "Share text copied.";
+  } catch {
+    shareText.value = copy;
+    shareText.hidden = false;
+    shareFeedback.textContent = "Copy this text to share the puzzle and the devlogs.";
+    shareText.focus();
+    shareText.select();
+  }
+});
+sharePuzzle.hidden = false;
 
 lanes.addEventListener("change", (event) => {
   const { lane } = event.target.dataset;
@@ -307,6 +357,9 @@ resolve.addEventListener("click", () => {
 
 restart.addEventListener("click", () => {
   battle = startBattle();
+  shareTools.hidden = true;
+  shareText.hidden = true;
+  shareFeedback.textContent = "";
   render();
   lanes.querySelector("input:not(:disabled)")?.focus();
 });
