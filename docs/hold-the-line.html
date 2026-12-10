@@ -117,64 +117,89 @@ button:disabled { opacity: .64; cursor: default; }
   .order span { min-height: 2.85rem; }
   .order input:checked + span::after { right: .12rem; font-size: .64rem; }
 }
+.brand nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem .8rem; }
+:lang(ja) .name { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <header class="wrap brand">
   <strong>A Guild’s Tale</strong>
-  <a href="./" target="_blank" rel="noopener">Massassa Studio</a>
+  <nav aria-label="Studio and language" data-ja-label="スタジオと言語">
+    <a href="./" target="_blank" rel="noopener">Massassa Studio</a>
+    <a id="language-link" href="?lang=ja" hreflang="ja" lang="ja">日本語</a>
+  </nav>
 </header>
 <main class="wrap">
   <div class="intro">
-    <h1>Hold the Line</h1>
-    <p>Defeat the enemy in two rounds. Keep all three recruits alive.</p>
+    <h1 data-ja="ホールド・ザ・ライン">Hold the Line</h1>
+    <p data-ja="2ラウンド以内に敵を倒し、新兵3人全員を生還させよう。">Defeat the enemy in two rounds. Keep all three recruits alive.</p>
   </div>
-  <section class="field" aria-label="Three-lane battlefield">
+  <section class="field" aria-label="Three-lane battlefield" data-ja-label="3つの列に分かれた戦場">
     <div class="field-header">
       <h2 id="round">Round 1 of 2</h2>
-      <p>Enemies above · Allies below</p>
+      <p data-ja="上段：敵　下段：味方">Enemies above · Allies below</p>
     </div>
     <div class="lanes" id="lanes"></div>
     <div class="action-bar">
-      <button type="button" class="primary" id="resolve" disabled>Resolve round</button>
-      <button type="button" class="secondary" id="restart" disabled>Restart</button>
+      <button type="button" class="primary" id="resolve" data-ja="ラウンドを進める" disabled>Resolve round</button>
+      <button type="button" class="secondary" id="restart" data-ja="やり直す" disabled>Restart</button>
     </div>
     <p class="result" id="result" role="status" aria-live="polite">Choose one order for each recruit.</p>
     <details class="details" id="battle-log" hidden>
-      <summary>Round recap</summary>
+      <summary data-ja="戦闘の記録">Round recap</summary>
       <ol id="events"></ol>
     </details>
     <details class="details">
-      <summary>How to play</summary>
-      <p>Choose Slash or Guard for each recruit, then resolve the round. Your company acts first, from left to right.</p>
-      <p>Slash hits the enemy in the same lane, or the closest enemy if that lane is empty. Ties go left. Guard absorbs up to 3 damage that round.</p>
-      <p>Keyboard: press Enter to focus the first recruit. Press Z for Slash or X for Guard. After all three orders, press Enter to resolve.</p>
+      <summary data-ja="遊び方">How to play</summary>
+      <p data-ja="新兵ごとに斬撃か防御を選び、ラウンドを進めます。味方が左から順に行動し、その後に敵が行動します。">Choose Slash or Guard for each recruit, then resolve the round. Your company acts first, from left to right.</p>
+      <p data-ja="斬撃は同じ列の敵を狙います。その列に敵がいなければ、最も近い敵を狙います。同じ距離なら左が優先です。防御はそのラウンド中に受けるダメージを最大3軽減します。">Slash hits the enemy in the same lane, or the closest enemy if that lane is empty. Ties go left. Guard absorbs up to 3 damage that round.</p>
+      <p data-ja="キーボード操作：Enterで最初の新兵を選択し、Zで斬撃、Xで防御。3人分の指示を選んだらEnterでラウンドを進めます。">Keyboard: press Enter to focus the first recruit. Press Z for Slash or X for Guard. After all three orders, press Enter to resolve.</p>
     </details>
-    <noscript><p>Enable JavaScript to play the puzzle.</p></noscript>
+    <noscript><p>Enable JavaScript to play. / 遊ぶにはJavaScriptを有効にしてください。</p></noscript>
   </section>
   <footer class="footer">
-    <a class="primary-link" id="patreon-link" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Follow free on Patreon</a>
-    <a href="burning-granary.html" target="_blank" rel="noopener">Try the Burning Granary encounter</a>
-    <a href="https://randomwebgame.com/" target="_blank" rel="noopener">Play a random web game</a>
+    <a class="primary-link" id="patreon-link" data-ja="Patreonで無料の開発日誌を読む" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Follow free on Patreon</a>
+    <a href="burning-granary.html" data-ja="燃える穀物庫の事件を体験する（英語）" target="_blank" rel="noopener">Try the Burning Granary encounter</a>
+    <a href="https://randomwebgame.com/" data-ja="ランダムなブラウザゲームで遊ぶ（英語）" target="_blank" rel="noopener">Play a random web game</a>
     <button type="button" class="secondary" id="share-puzzle" hidden>Share puzzle</button>
     <div class="share-tools" id="share-tools" hidden>
       <p class="share-feedback" id="share-feedback" role="status"></p>
-      <textarea class="share-text" id="share-text" aria-label="Puzzle and Patreon links to share" readonly hidden></textarea>
+      <textarea class="share-text" id="share-text" aria-label="Puzzle and Patreon links to share" data-ja-label="共有用のゲームとPatreonへのリンク" readonly hidden></textarea>
     </div>
   </footer>
 </main>
 <script>
+const japanese = new URLSearchParams(location.search).get("lang") === "ja";
+const localized = (english, japaneseText) => japanese ? japaneseText : english;
+const shareTitle = localized("Hold the Line | A Guild’s Tale", "ホールド・ザ・ライン | A Guild’s Tale");
+
+if (japanese) {
+  document.documentElement.lang = "ja";
+  document.title = shareTitle;
+  for (const element of document.querySelectorAll("[data-ja]")) {
+    element.textContent = element.dataset.ja;
+  }
+  for (const element of document.querySelectorAll("[data-ja-label]")) {
+    element.setAttribute("aria-label", element.dataset.jaLabel);
+  }
+  const languageLink = document.getElementById("language-link");
+  languageLink.href = "./hold-the-line.html";
+  languageLink.hreflang = "en";
+  languageLink.lang = "en";
+  languageLink.textContent = "English";
+}
+
 const roundsAllowed = 2;
 const guardAmount = 3;
 const recruits = [
-  { name: "Etta Flint", portrait: "etta", hp: 2, maxHp: 6, attack: 3 },
-  { name: "Jory Flint", portrait: "jory", hp: 7, maxHp: 7, attack: 5 },
-  { name: "Gale Flint", portrait: "gale", hp: 4, maxHp: 4, attack: 3 }
+  { name: localized("Etta Flint", "エッタ・フリント"), portrait: "etta", hp: 2, maxHp: 6, attack: 3 },
+  { name: localized("Jory Flint", "ジョリー・フリント"), portrait: "jory", hp: 7, maxHp: 7, attack: 5 },
+  { name: localized("Gale Flint", "ゲイル・フリント"), portrait: "gale", hp: 4, maxHp: 4, attack: 3 }
 ];
 const enemies = [
-  { name: "Kestrel Ashen", portrait: "kestrel", hp: 5, maxHp: 5, attack: 4 },
-  { name: "Cora Bright", portrait: "cora", hp: 5, maxHp: 5, attack: 3 },
-  { name: "Aster Flint", portrait: "aster", hp: 3, maxHp: 3, attack: 7 }
+  { name: localized("Kestrel Ashen", "ケストレル・アッシェン"), portrait: "kestrel", hp: 5, maxHp: 5, attack: 4 },
+  { name: localized("Cora Bright", "コーラ・ブライト"), portrait: "cora", hp: 5, maxHp: 5, attack: 3 },
+  { name: localized("Aster Flint", "アスター・フリント"), portrait: "aster", hp: 3, maxHp: 3, attack: 7 }
 ];
 const lanes = document.getElementById("lanes");
 const roundLabel = document.getElementById("round");
@@ -187,7 +212,9 @@ const sharePuzzle = document.getElementById("share-puzzle");
 const shareTools = document.getElementById("share-tools");
 const shareFeedback = document.getElementById("share-feedback");
 const shareText = document.getElementById("share-text");
-const puzzleUrl = document.querySelector('link[rel="canonical"]').href;
+const shareUrl = new URL(document.querySelector('link[rel="canonical"]').href);
+if (japanese) shareUrl.searchParams.set("lang", "ja");
+const puzzleUrl = shareUrl.href;
 const patreonUrl = document.getElementById("patreon-link").href;
 let battle = startBattle();
 
@@ -199,7 +226,7 @@ function startBattle() {
     round: 1,
     outcome: "",
     log: [],
-    message: "Choose one order for each recruit."
+    message: localized("Choose one order for each recruit.", "新兵ごとに行動を1つ選んでください。")
   };
 }
 
@@ -223,9 +250,12 @@ function attack(attacker, defenders, lane, log) {
   const damage = Math.min(attacker.attack - blocked, target.hp);
   target.hp -= damage;
   target.block -= blocked;
-  let line = attacker.name + " hit " + target.name + " for " + damage + ".";
-  if (blocked) line += " " + target.name + " blocked " + blocked + ".";
-  if (!target.hp) line += " " + target.name + " fell.";
+  let line = localized(
+    attacker.name + " hit " + target.name + " for " + damage + ".",
+    attacker.name + "は" + target.name + "に" + damage + "ダメージ。"
+  );
+  if (blocked) line += localized(" " + target.name + " blocked " + blocked + ".", target.name + "はダメージを" + blocked + "軽減。");
+  if (!target.hp) line += localized(" " + target.name + " fell.", target.name + "は戦闘不能。");
   log.push(line);
 }
 
@@ -237,7 +267,7 @@ function resolveRound(state) {
   for (const [lane, recruit] of party.entries()) {
     if (state.orders[lane] === "guard") {
       recruit.block = guardAmount;
-      log.push(recruit.name + " gained " + guardAmount + " Block.");
+      log.push(localized(recruit.name + " gained " + guardAmount + " Block.", recruit.name + "はブロックを" + guardAmount + "獲得。"));
     } else {
       attack(recruit, foes, lane, log);
     }
@@ -252,47 +282,50 @@ function resolveRound(state) {
 
   if (loss) {
     next.outcome = "loss";
-    next.message = loss.name + " fell. Restart to try a different set of orders.";
+    next.message = localized(
+      loss.name + " fell. Restart to try a different set of orders.",
+      loss.name + "が戦闘不能。やり直して別の指示を試してください。"
+    );
   } else if (!enemiesRemain) {
     next.outcome = "win";
-    next.message = "Line held. All three recruits survived.";
+    next.message = localized("Line held. All three recruits survived.", "防衛成功。新兵3人全員が生還しました。");
   } else if (state.round === roundsAllowed) {
     next.outcome = "loss";
-    next.message = "Time ran out. Restart to find a way through in two rounds.";
+    next.message = localized("Time ran out. Restart to find a way through in two rounds.", "2ラウンドが終了。やり直して別の作戦を試してください。");
   } else {
     next.round += 1;
     next.orders = recruits.map(() => null);
-    next.message = "Round 2. Pick your final orders.";
+    next.message = localized("Round 2. Pick your final orders.", "第2ラウンド。最後の指示を選んでください。");
   }
   return next;
 }
 
 function unitCard(unit, side) {
-  const status = unit.hp > 0 ? unit.hp + "/" + unit.maxHp + " HP" : "Fallen";
+  const status = unit.hp > 0 ? unit.hp + "/" + unit.maxHp + " HP" : localized("Fallen", "戦闘不能");
   return '<div class="unit ' + side + ' ' + unit.portrait + (unit.hp ? "" : " down") + '">' +
     '<div class="portrait" aria-hidden="true"></div><div class="readout">' +
     '<p class="name">' + unit.name + '</p><p class="stats"><span>' + status +
-    '</span><span>' + unit.attack + ' ATK</span></p></div></div>';
+    '</span><span>' + unit.attack + localized(' ATK', ' 攻撃') + '</span></p></div></div>';
 }
 
 function orderControl(lane, type, points) {
   const selected = battle.orders[lane] === type ? " checked" : "";
   const locked = battle.outcome ? " disabled" : "";
-  const label = type === "slash" ? "Slash" : "Guard";
+  const label = type === "slash" ? localized("Slash", "斬撃") : localized("Guard", "防御");
   return '<label class="order"><input type="radio" name="order-' + lane + '" value="' + type +
     '" data-lane="' + lane + '"' + selected + locked + '><span>' + label + '<small>' + points + '</small></span></label>';
 }
 
 function render() {
-  const laneNames = ["Left lane", "Middle lane", "Right lane"];
+  const laneNames = localized(["Left lane", "Middle lane", "Right lane"], ["左列", "中央", "右列"]);
   lanes.innerHTML = battle.party.map((unit, lane) => '<section class="lane"><h3>' + laneNames[lane] + '</h3>' +
     unitCard(battle.foes[lane], "enemy") + unitCard(unit, "ally") +
-    '<fieldset class="orders"><legend>Order for ' + unit.name + '</legend>' +
+    '<fieldset class="orders"><legend>' + localized('Order for ' + unit.name, unit.name + 'への指示') + '</legend>' +
     orderControl(lane, "slash", unit.attack) + orderControl(lane, "guard", "+" + guardAmount) + '</fieldset></section>').join("");
-  roundLabel.textContent = "Round " + battle.round + " of " + roundsAllowed;
+  roundLabel.textContent = localized("Round " + battle.round + " of " + roundsAllowed, "第" + battle.round + "ラウンド / 全" + roundsAllowed + "ラウンド");
   result.textContent = battle.message;
   result.dataset.kind = battle.outcome;
-  sharePuzzle.textContent = battle.outcome === "win" ? "Share your win" : "Share puzzle";
+  sharePuzzle.textContent = battle.outcome === "win" ? localized("Share your win", "勝利を共有") : localized("Share puzzle", "ゲームを共有");
   events.replaceChildren(...battle.log.map((event) => {
     const item = document.createElement("li");
     item.textContent = event;
@@ -310,17 +343,18 @@ function updateActions() {
 
 sharePuzzle.addEventListener("click", async () => {
   const invitation = battle.outcome === "win"
-    ? "I kept all three recruits alive in Hold the Line. Can you?"
-    : "Can you keep all three recruits alive in Hold the Line?";
-  const text = invitation + "\n\nFree A Guild’s Tale devlogs: " + patreonUrl;
-  const copy = invitation + "\n\nPlay the free puzzle: " + puzzleUrl + "\nFree devlogs: " + patreonUrl;
+    ? localized("I kept all three recruits alive in Hold the Line. Can you?", "ホールド・ザ・ラインで新兵3人全員が生還。あなたも挑戦してみませんか？")
+    : localized("Can you keep all three recruits alive in Hold the Line?", "ホールド・ザ・ラインで新兵3人全員を生還させられますか？");
+  const text = invitation + "\n\n" + localized("Free A Guild’s Tale devlogs: ", "A Guild’s Taleの無料開発日誌：") + patreonUrl;
+  const copy = invitation + "\n\n" + localized("Play the free puzzle: ", "無料で遊ぶ：") + puzzleUrl + "\n" +
+    localized("Free devlogs: ", "無料開発日誌：") + patreonUrl;
   shareText.hidden = true;
   shareFeedback.textContent = "";
   shareTools.hidden = true;
 
   if (navigator.share) {
     try {
-      await navigator.share({ title: "Hold the Line | A Guild’s Tale", text, url: puzzleUrl });
+      await navigator.share({ title: shareTitle, text, url: puzzleUrl });
       return;
     } catch (error) {
       if (error.name === "AbortError") return;
@@ -330,11 +364,11 @@ sharePuzzle.addEventListener("click", async () => {
   shareTools.hidden = false;
   try {
     await navigator.clipboard.writeText(copy);
-    shareFeedback.textContent = "Share text copied.";
+    shareFeedback.textContent = localized("Share text copied.", "共有用の文章をコピーしました。");
   } catch {
     shareText.value = copy;
     shareText.hidden = false;
-    shareFeedback.textContent = "Copy this text to share the puzzle and the devlogs.";
+    shareFeedback.textContent = localized("Copy this text to share the puzzle and the devlogs.", "この文章をコピーして、ゲームと開発日誌を共有できます。");
     shareText.focus();
     shareText.select();
   }
