@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the Line | A Guild’s Tale</title>
+<meta name="description" content="Win a two-round, three-lane tactics puzzle inspired by A Guild’s Tale. Order your recruits to Slash or Guard, and get all three out alive.">
+<meta property="og:title" content="Hold the Line | A Guild’s Tale">
+<meta property="og:description" content="Three recruits. Two rounds. Get everyone out alive. Play the free browser tactics puzzle.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://puredalek.github.io/a-guilds-tale-press-kit/media/hold-the-line-cover.png">
+<link rel="canonical" href="https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html">
+<link rel="icon" href="media/studio.webp" type="image/webp">
+<style>
+:root {
+  color-scheme: dark;
+  --forest: #141e1b;
+  --shadow: #202b25;
+  --ink: #242b22;
+  --ivory: #f8e9ca;
+  --sand: #dfcb9f;
+  --line: #b49357;
+  --rust: #802f2f;
+  --teal: #144d45;
+  --gold: #ffce73;
+  --heading: Georgia, "Times New Roman", serif;
+  --body: "Trebuchet MS", Verdana, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--ivory); font: 1rem/1.45 var(--body);
+  background: radial-gradient(ellipse at top, #354431 0%, var(--forest) 65%); }
+a { color: inherit; text-underline-offset: .18em; }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { width: min(100% - 1.5rem, 54rem); margin-inline: auto; }
+.brand { padding: .8rem 0; border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; align-items: center; }
+.brand strong { font: 700 1.2rem var(--heading); }
+.brand a { color: var(--sand); font-size: .9rem; }
+.intro { padding: clamp(1.1rem, 3vw, 2.2rem) 0 .95rem; }
+h1 { margin: 0 0 .3rem; font: 700 clamp(2.5rem, 7vw, 5rem)/.95 var(--heading); letter-spacing: -.045em; }
+.intro p { margin: 0; color: var(--sand); }
+.field {
+  position: relative; isolation: isolate;
+  background: var(--shadow); border: 1px solid var(--line); border-radius: .7rem;
+  padding: clamp(.55rem, 2vw, 1.15rem);
+}
+.field::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(180deg, #17221eae, #17221ede),
+    url("media/combat-three-lanes.png") 99% 49% / 400% 300%;
+}
+.field-header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .55rem; }
+.field-header h2, .field-header p { margin: 0; }
+.field-header h2 { font: 700 clamp(1rem, 4vw, 1.35rem) var(--heading); white-space: nowrap; }
+.field-header p { color: var(--ivory); font-size: clamp(.73rem, 2.75vw, .92rem); text-align: right; }
+.lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.32rem, 1.4vw, .8rem); }
+.lane { min-width: 0; display: grid; grid-template-rows: auto auto auto; align-content: start; gap: .35rem; }
+.lane h3 { margin: 0; font-size: .78rem; color: var(--sand); text-align: center; }
+.unit { min-width: 0; padding: .2rem; background: var(--ivory); color: var(--ink); border-radius: .35rem; border: 1px solid var(--line); }
+.unit.enemy { border-color: #cc8773; background: #f1d3b7; }
+.unit.down .portrait { opacity: .53; filter: saturate(0); }
+.portrait { aspect-ratio: 172 / 124; max-height: 122px; border-radius: .2rem; background: var(--shadow) url("media/combat-three-lanes.png") no-repeat;
+  background-size: 1116.3% 871%; }
+.kestrel .portrait { background-position: 30.75% 35%; }
+.cora .portrait { background-position: 48.9% 35%; }
+.aster .portrait { background-position: 49% 12.4%; }
+.etta .portrait { background-position: 31.9% 58.1%; }
+.jory .portrait { background-position: 32.2% 80.5%; }
+.gale .portrait { background-position: 67.3% 57.5%; }
+.readout { padding: .18rem .2rem .15rem; }
+.name { margin: 0; font-size: clamp(.65rem, 2.55vw, 1.05rem); font-weight: 800; overflow-wrap: anywhere; }
+.stats { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--teal);
+  font-size: clamp(.65rem, 2.3vw, .84rem); line-height: 1.25; font-weight: 800; }
+.enemy .stats { color: var(--rust); }
+.orders { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: .18rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.orders legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.order { position: relative; min-width: 0; }
+.order input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.order span { min-height: 2.75rem; padding: .2rem .18rem; outline-offset: 2px; display: grid; place-content: center;
+  justify-items: center; border: 1px solid var(--line); border-radius: .25rem; background: var(--shadow);
+  color: var(--ivory); font-size: clamp(.68rem, 2.35vw, .88rem); line-height: 1.16; cursor: pointer; }
+.order input:checked + span { background: var(--teal); border-color: var(--gold); font-weight: 800; }
+.order input:checked + span::after { content: "✓"; position: absolute; top: .15rem; right: .25rem; color: var(--gold); font-size: .7rem; }
+.order input:focus-visible + span { outline: 3px solid var(--gold); }
+.order input:disabled + span { opacity: .65; cursor: default; }
+.order small { font-size: .7rem; }
+.action-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; padding-top: .9rem; }
+.primary, .secondary, .primary-link { min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .3rem;
+  background: var(--teal); color: var(--ivory); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; }
+.secondary { background: var(--shadow); }
+button:disabled { opacity: .64; cursor: default; }
+.primary:not(:disabled):hover, .secondary:not(:disabled):hover, .primary-link:hover { background: var(--sand); color: var(--ink); }
+.result { margin: .75rem 0 .2rem; font-weight: 700; }
+.result[data-kind="win"] { color: #b9f5d5; }
+.result[data-kind="loss"] { color: #ffb7a4; }
+.details { margin-top: .45rem; font-size: .94rem; color: var(--sand); }
+.details summary { cursor: pointer; padding-block: .28rem; width: fit-content; }
+.details p { margin: .2rem 0; }
+.details ol { margin: .25rem 0 0; padding-left: 1.5rem; }
+.footer { padding: 1.2rem 0 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.footer a:not(.primary-link) { color: var(--sand); }
+@media (min-width: 650px) {
+  .unit { display: grid; grid-template-columns: minmax(0, 61%) minmax(0, 1fr); align-items: center; gap: .4rem; }
+  .portrait { width: 100%; max-height: none; }
+  .name { font-size: .94rem; }
+  .stats { display: grid; gap: .18rem; padding-top: .3rem; }
+}
+@media (max-width: 420px) {
+  .field { padding-inline: .35rem; }
+  .order span { min-height: 2.85rem; }
+  .order input:checked + span::after { right: .12rem; font-size: .64rem; }
+}
+</style>
+</head>
+<body>
+<header class="wrap brand">
+  <strong>A Guild’s Tale</strong>
+  <a href="./" target="_blank" rel="noopener">Massassa Studio</a>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Hold the Line</h1>
+    <p>Defeat the enemy in two rounds. Keep all three recruits alive.</p>
+  </div>
+  <section class="field" aria-label="Three-lane battlefield">
+    <div class="field-header">
+      <h2 id="round">Round 1 of 2</h2>
+      <p>Enemies above · Allies below</p>
+    </div>
+    <div class="lanes" id="lanes"></div>
+    <div class="action-bar">
+      <button type="button" class="primary" id="resolve" disabled>Resolve round</button>
+      <button type="button" class="secondary" id="restart" disabled>Restart</button>
+    </div>
+    <p class="result" id="result" role="status" aria-live="polite">Choose one order for each recruit.</p>
+    <details class="details" id="battle-log" hidden>
+      <summary>Round recap</summary>
+      <ol id="events"></ol>
+    </details>
+    <details class="details">
+      <summary>How to play</summary>
+      <p>Choose Slash or Guard for each recruit, then resolve the round. Your company acts first, from left to right.</p>
+      <p>Slash hits the enemy in the same lane, or the closest enemy if that lane is empty. Ties go left. Guard absorbs up to 3 damage that round.</p>
+    </details>
+    <noscript><p>Enable JavaScript to play the puzzle.</p></noscript>
+  </section>
+  <footer class="footer">
+    <a class="primary-link" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Follow free on Patreon</a>
+    <a href="burning-granary.html" target="_blank" rel="noopener">Try the Burning Granary encounter</a>
+  </footer>
+</main>
+<script>
+const roundsAllowed = 2;
+const guardAmount = 3;
+const recruits = [
+  { name: "Etta Flint", portrait: "etta", hp: 2, maxHp: 6, attack: 3 },
+  { name: "Jory Flint", portrait: "jory", hp: 7, maxHp: 7, attack: 5 },
+  { name: "Gale Flint", portrait: "gale", hp: 4, maxHp: 4, attack: 3 }
+];
+const enemies = [
+  { name: "Kestrel Ashen", portrait: "kestrel", hp: 5, maxHp: 5, attack: 4 },
+  { name: "Cora Bright", portrait: "cora", hp: 5, maxHp: 5, attack: 3 },
+  { name: "Aster Flint", portrait: "aster", hp: 3, maxHp: 3, attack: 7 }
+];
+const lanes = document.getElementById("lanes");
+const roundLabel = document.getElementById("round");
+const resolve = document.getElementById("resolve");
+const restart = document.getElementById("restart");
+const result = document.getElementById("result");
+const battleLog = document.getElementById("battle-log");
+const events = document.getElementById("events");
+let battle = startBattle();
+
+function startBattle() {
+  return {
+    party: recruits.map((unit) => ({ ...unit, block: 0 })),
+    foes: enemies.map((unit) => ({ ...unit, block: 0 })),
+    orders: recruits.map(() => null),
+    round: 1,
+    outcome: "",
+    log: [],
+    message: "Choose one order for each recruit."
+  };
+}
+
+function nearestOpponent(team, lane) {
+  let target = null;
+  let distance = Infinity;
+  for (const [index, unit] of team.entries()) {
+    const away = Math.abs(index - lane);
+    if (unit.hp > 0 && away < distance) {
+      distance = away;
+      target = unit;
+    }
+  }
+  return target;
+}
+
+function attack(attacker, defenders, lane, log) {
+  const target = nearestOpponent(defenders, lane);
+  if (!target) return;
+  const blocked = Math.min(attacker.attack, target.block);
+  const damage = Math.min(attacker.attack - blocked, target.hp);
+  target.hp -= damage;
+  target.block -= blocked;
+  let line = attacker.name + " hit " + target.name + " for " + damage + ".";
+  if (blocked) line += " " + target.name + " blocked " + blocked + ".";
+  if (!target.hp) line += " " + target.name + " fell.";
+  log.push(line);
+}
+
+function resolveRound(state) {
+  const party = state.party.map((unit) => ({ ...unit, block: 0 }));
+  const foes = state.foes.map((unit) => ({ ...unit, block: 0 }));
+  const log = [];
+
+  for (const [lane, recruit] of party.entries()) {
+    if (state.orders[lane] === "guard") {
+      recruit.block = guardAmount;
+      log.push(recruit.name + " gained " + guardAmount + " Block.");
+    } else {
+      attack(recruit, foes, lane, log);
+    }
+  }
+  for (const [lane, foe] of foes.entries()) {
+    if (foe.hp > 0) attack(foe, party, lane, log);
+  }
+
+  const loss = party.find((unit) => unit.hp === 0);
+  const enemiesRemain = foes.some((unit) => unit.hp > 0);
+  const next = { ...state, party, foes, log };
+
+  if (loss) {
+    next.outcome = "loss";
+    next.message = loss.name + " fell. Restart to try a different set of orders.";
+  } else if (!enemiesRemain) {
+    next.outcome = "win";
+    next.message = "Line held. All three recruits survived.";
+  } else if (state.round === roundsAllowed) {
+    next.outcome = "loss";
+    next.message = "Time ran out. Restart to find a way through in two rounds.";
+  } else {
+    next.round += 1;
+    next.orders = recruits.map(() => null);
+    next.message = "Round 2. Pick your final orders.";
+  }
+  return next;
+}
+
+function unitCard(unit, side) {
+  const status = unit.hp > 0 ? unit.hp + "/" + unit.maxHp + " HP" : "Fallen";
+  return '<div class="unit ' + side + ' ' + unit.portrait + (unit.hp ? "" : " down") + '">' +
+    '<div class="portrait" aria-hidden="true"></div><div class="readout">' +
+    '<p class="name">' + unit.name + '</p><p class="stats"><span>' + status +
+    '</span><span>' + unit.attack + ' ATK</span></p></div></div>';
+}
+
+function orderControl(lane, type, points) {
+  const selected = battle.orders[lane] === type ? " checked" : "";
+  const locked = battle.outcome ? " disabled" : "";
+  const label = type === "slash" ? "Slash" : "Guard";
+  return '<label class="order"><input type="radio" name="order-' + lane + '" value="' + type +
+    '" data-lane="' + lane + '"' + selected + locked + '><span>' + label + '<small>' + points + '</small></span></label>';
+}
+
+function render() {
+  const laneNames = ["Left lane", "Middle lane", "Right lane"];
+  lanes.innerHTML = battle.party.map((unit, lane) => '<section class="lane"><h3>' + laneNames[lane] + '</h3>' +
+    unitCard(battle.foes[lane], "enemy") + unitCard(unit, "ally") +
+    '<fieldset class="orders"><legend>Order for ' + unit.name + '</legend>' +
+    orderControl(lane, "slash", unit.attack) + orderControl(lane, "guard", "+" + guardAmount) + '</fieldset></section>').join("");
+  roundLabel.textContent = "Round " + battle.round + " of " + roundsAllowed;
+  result.textContent = battle.message;
+  result.dataset.kind = battle.outcome;
+  events.replaceChildren(...battle.log.map((event) => {
+    const item = document.createElement("li");
+    item.textContent = event;
+    return item;
+  }));
+  battleLog.hidden = !battle.log.length;
+  battleLog.open = false;
+  updateActions();
+}
+
+function updateActions() {
+  resolve.disabled = Boolean(battle.outcome) || !battle.orders.every(Boolean);
+  restart.disabled = !battle.log.length && !battle.orders.some(Boolean);
+}
+
+lanes.addEventListener("change", (event) => {
+  const { lane } = event.target.dataset;
+  if (lane === undefined || battle.outcome) return;
+  battle.orders[Number(lane)] = event.target.value;
+  updateActions();
+});
+
+resolve.addEventListener("click", () => {
+  if (resolve.disabled) return;
+  battle = resolveRound(battle);
+  render();
+  if (battle.outcome) restart.focus();
+  else lanes.querySelector("input:not(:disabled)")?.focus();
+});
+
+restart.addEventListener("click", () => {
+  battle = startBattle();
+  render();
+  lanes.querySelector("input:not(:disabled)")?.focus();
+});
+
+render();
+</script>
+</body>
+</html>
