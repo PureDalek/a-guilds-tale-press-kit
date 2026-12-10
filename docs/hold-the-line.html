@@ -106,6 +106,7 @@ button:disabled { opacity: .64; cursor: default; }
 .share-feedback:empty { margin: 0; }
 .share-text { display: block; width: 100%; min-height: 8rem; margin-top: .35rem; font: inherit; }
 #share-puzzle[hidden], .share-text[hidden] { display: none; }
+.patreon-url { width: min(100%, 28rem); margin-top: .35rem; padding: .4rem; font: inherit; }
 @media (min-width: 650px) {
   .unit { display: grid; grid-template-columns: minmax(0, 61%) minmax(0, 1fr); align-items: center; gap: .4rem; }
   .portrait { width: 100%; max-height: none; }
@@ -168,9 +169,14 @@ button:disabled { opacity: .64; cursor: default; }
   </section>
   <footer class="footer">
     <a class="primary-link" id="patreon-link" data-ja="Patreonで無料の開発日誌を読む" data-es="Lee gratis el diario de desarrollo en Patreon" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Follow free on Patreon</a>
+    <button type="button" class="secondary" id="copy-patreon" data-ja="Patreonリンクをコピー" data-es="Copiar enlace de Patreon" hidden>Copy Patreon link</button>
     <a href="burning-granary.html" data-ja="燃える穀物庫の事件を体験する（英語）" data-es="Juega el encuentro del granero en llamas (en inglés)" target="_blank" rel="noopener">Try the Burning Granary encounter</a>
     <a href="https://randomwebgame.com/" data-ja="ランダムなブラウザゲームで遊ぶ（英語）" data-es="Juega un juego de navegador al azar (en inglés)" target="_blank" rel="noopener">Play a random web game</a>
     <button type="button" class="secondary" id="share-puzzle" hidden>Share puzzle</button>
+    <div class="share-tools" id="patreon-tools" hidden>
+      <p class="share-feedback" id="patreon-feedback" role="status"></p>
+      <input class="patreon-url" id="patreon-url" type="text" aria-label="Patreon link" data-ja-label="Patreonリンク" data-es-label="Enlace de Patreon" readonly hidden>
+    </div>
     <div class="share-tools" id="share-tools" hidden>
       <p class="share-feedback" id="share-feedback" role="status"></p>
       <textarea class="share-text" id="share-text" aria-label="Puzzle and Patreon links to share" data-ja-label="共有用のゲームとPatreonへのリンク" data-es-label="Enlaces del juego y de Patreon para compartir" readonly hidden></textarea>
@@ -494,6 +500,29 @@ sharePuzzle.addEventListener("click", async () => {
   }
 });
 sharePuzzle.hidden = false;
+
+const copyPatreon = document.getElementById("copy-patreon");
+copyPatreon.hidden = window.self === window.top;
+
+copyPatreon.addEventListener("click", async () => {
+  const tools = document.getElementById("patreon-tools");
+  const feedback = document.getElementById("patreon-feedback");
+  const input = document.getElementById("patreon-url");
+
+  tools.hidden = false;
+  input.hidden = true;
+  feedback.textContent = "";
+  try {
+    await navigator.clipboard.writeText(patreonUrl);
+    feedback.textContent = localized("Patreon link copied.", "Patreonリンクをコピーしました。", "Enlace de Patreon copiado.");
+  } catch {
+    feedback.textContent = localized("Select and copy the Patreon link.", "Patreonリンクを選択してコピーしてください。", "Selecciona y copia el enlace de Patreon.");
+    input.value = patreonUrl;
+    input.hidden = false;
+    input.focus();
+    input.select();
+  }
+});
 
 lanes.addEventListener("change", (event) => {
   const { lane } = event.target.dataset;
