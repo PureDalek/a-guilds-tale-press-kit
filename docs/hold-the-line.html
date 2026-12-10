@@ -148,6 +148,7 @@ button:disabled { opacity: .64; cursor: default; }
       <summary>How to play</summary>
       <p>Choose Slash or Guard for each recruit, then resolve the round. Your company acts first, from left to right.</p>
       <p>Slash hits the enemy in the same lane, or the closest enemy if that lane is empty. Ties go left. Guard absorbs up to 3 damage that round.</p>
+      <p>Keyboard: press Enter to focus the first recruit. Press Z for Slash or X for Guard. After all three orders, press Enter to resolve.</p>
     </details>
     <noscript><p>Enable JavaScript to play the puzzle.</p></noscript>
   </section>
@@ -345,6 +346,37 @@ lanes.addEventListener("change", (event) => {
   if (lane === undefined || battle.outcome) return;
   battle.orders[Number(lane)] = event.target.value;
   updateActions();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (battle.outcome || event.defaultPrevented || event.repeat ||
+      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+
+  const target = event.target;
+  const radio = target.closest("input[data-lane]");
+  if (!radio && target.closest("a, button, input, textarea, select, summary, [contenteditable]")) return;
+
+  const key = event.key.toLowerCase();
+  if (!radio) {
+    if (key !== "enter") return;
+    event.preventDefault();
+    const nextLane = battle.orders.indexOf(null);
+    const nextOrder = lanes.querySelector('input[data-lane="' + nextLane + '"]');
+    (nextOrder || resolve).focus();
+    return;
+  }
+
+  const order = key === "z" ? "slash" : key === "x" ? "guard" : null;
+  if (!order && key !== "enter") return;
+
+  event.preventDefault();
+  const choice = order
+    ? lanes.querySelector('input[data-lane="' + radio.dataset.lane + '"][value="' + order + '"]')
+    : radio;
+  choice.click();
+  const nextLane = battle.orders.indexOf(null);
+  const nextOrder = lanes.querySelector('input[data-lane="' + nextLane + '"]');
+  (nextOrder || resolve).focus();
 });
 
 resolve.addEventListener("click", () => {
