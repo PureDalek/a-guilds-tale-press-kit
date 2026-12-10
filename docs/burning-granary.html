@@ -93,6 +93,7 @@ summary { cursor: pointer; }
   font: 700 clamp(1.35rem, 2.3vw, 1.8rem)/1 var(--display);
 }
 .label::after { content: "+"; font: 800 1.25rem/1 var(--body); }
+.choice-warning { display: block; margin-top: .3rem; color: #7a3629; font: 800 .875rem/1.3 var(--body); }
 .option[open] .label { color: var(--teal); }
 .option[open] .label::after { content: "−"; }
 .option summary:hover .label { text-decoration: underline; text-underline-offset: .15em; }
@@ -142,8 +143,8 @@ summary { cursor: pointer; }
   </div>
   <section class="choices" aria-label="Choose how to handle the Burning Granary">
     <details class="option raiders" name="granary-choice">
-      <summary><span class="art" aria-hidden="true"></span><span class="label">Drive off raiders</span></summary>
-      <p class="outcome"><strong>38 gold + 1 potion on victory</strong> Your company enters a fight with the raiders.</p>
+      <summary><span class="art" aria-hidden="true"></span><span class="label"><span>Drive off raiders <small class="choice-warning">Starts a fight</small></span></span></summary>
+      <p class="outcome"><strong>38 gold + 1 potion on victory</strong></p>
     </details>
     <details class="option fire" name="granary-choice">
       <summary><span class="art" aria-hidden="true"></span><span class="label">Fight the fire</span></summary>
@@ -162,7 +163,7 @@ summary { cursor: pointer; }
     <p>Try one expedition choice from <strong>A Guild’s Tale</strong>, a turn-based tactics roguelite in closed Android alpha.</p>
     <div class="actions">
       <a class="primary" href="https://www.patreon.com/massassastudio">Follow free on Patreon</a>
-      <a href="https://www.patreon.com/massassastudio/membership">Studio Supporter · $3/month</a>
+      <a href="https://www.patreon.com/checkout/massassastudio?rid=2789980">Studio Supporter · US$3/month</a>
       <a href="https://www.patreon.com/massassastudio/posts/when-is-it-worth-177730528">Read the latest devlog</a>
       <button id="share" type="button" hidden>Share this encounter</button>
     </div>
