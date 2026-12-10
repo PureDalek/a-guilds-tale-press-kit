@@ -6,4 +6,4 @@
 
 The game is in an **invite-only Google Play closed alpha**. The kit contains cover art, five Android captures, the 23-second showcase, and a fact sheet. Please credit Massassa Studio when using the media in coverage.
 
-[Official game website](https://theguildstale.com/)
+[Browse the press page](https://puredalek.github.io/a-guilds-tale-press-kit/) · [Official game website](https://theguildstale.com/)
