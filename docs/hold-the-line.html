@@ -103,6 +103,7 @@ button:disabled { opacity: .64; cursor: default; }
 .footer a:not(.primary-link) { color: var(--sand); }
 .patreon-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-width: 100%; }
 #result-links:not(:empty) { margin-top: .65rem; }
+.support-link:not([hidden]) { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--sand); }
 .share-tools { flex-basis: 100%; }
 .share-feedback { margin: .3rem 0; color: var(--sand); }
 .share-feedback:empty { margin: 0; }
@@ -177,6 +178,7 @@ html[lang=fr] .intro h1 { font-size: clamp(2.1rem, 6vw, 4rem); }
   <footer class="footer">
     <div class="patreon-actions" id="patreon-actions">
       <a class="primary-link" id="patreon-link" data-ja="Patreonで無料の開発日誌を読む" data-es="Lee gratis el diario de desarrollo en Patreon" data-fr="Lire le journal gratuit sur Patreon (en anglais)" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Follow free on Patreon</a>
+      <a class="support-link" id="studio-supporter" data-ja="Studio Supporter · 月額3米ドル" data-es="Studio Supporter · 3 USD/mes" data-fr="Studio Supporter · 3 $ US/mois" href="https://www.patreon.com/checkout/massassastudio?rid=2789980" target="_blank" rel="noopener" hidden>Studio Supporter · US$3/month</a>
       <button type="button" class="secondary" id="copy-patreon" data-ja="Patreonリンクをコピー" data-es="Copiar enlace de Patreon" data-fr="Copier le lien Patreon" hidden>Copy Patreon link</button>
       <div class="share-tools" id="patreon-tools" hidden>
         <p class="share-feedback" id="patreon-feedback" role="status"></p>
@@ -295,6 +297,7 @@ const shareText = document.getElementById("share-text");
 const puzzleUrl = gameUrl(language, isDaily, isDaily ? dailyDay : "");
 const patreonUrl = document.getElementById("patreon-link").href;
 const patreonActions = document.getElementById("patreon-actions");
+const studioSupporter = document.getElementById("studio-supporter");
 const patreonFooter = patreonActions.parentElement;
 const resultLinks = document.getElementById("result-links");
 const dailyBoard = isDaily ? createDailyBoard(dailyDay) : null;
@@ -463,6 +466,7 @@ function render() {
   result.dataset.kind = battle.outcome;
   const patreonDestination = battle.outcome ? resultLinks : patreonFooter;
   if (patreonActions.parentElement !== patreonDestination) patreonDestination.prepend(patreonActions);
+  studioSupporter.hidden = !battle.outcome;
   sharePuzzle.textContent = battle.outcome === "win" ? localized("Share your win", "勝利を共有", "Compartir victoria", "Partager la victoire") : localized("Share puzzle", "ゲームを共有", "Compartir juego", "Partager le défi");
   events.replaceChildren(...battle.log.map((event) => {
     const item = document.createElement("li");
