@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>A Guild’s Tale press updates</title>
   <id>https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml</id>
-  <updated>2026-12-10T21:04:45Z</updated>
+  <updated>2026-12-10T22:17:04Z</updated>
   <subtitle>Gameplay clips and development updates for Massassa Studio’s turn-based tactics roguelite for Android.</subtitle>
   <category term="Indie games"/>
   <category term="Game development"/>
@@ -12,6 +12,20 @@
   <link rel="self" type="application/atom+xml" href="https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <entry xml:lang="en">
+    <title>When a choice starts a fight | A Guild’s Tale</title>
+    <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/when-a-choice-starts-a-fight.html"/>
+    <id>https://puredalek.github.io/a-guilds-tale-press-kit/when-a-choice-starts-a-fight.html</id>
+    <published>2026-12-10T22:17:04Z</published>
+    <updated>2026-12-10T22:17:04Z</updated>
+    <category term="Game development"/>
+    <category term="Game design"/>
+    <category term="Turn-based tactics"/>
+    <summary>A player’s feedback changed how the Burning Granary preview shows risk. The raider card now warns when a choice starts a fight. Open the card to see what victory pays.</summary>
+    <content type="html">&lt;p&gt;A player’s feedback changed how the Burning Granary preview shows risk. The raider card now warns when a choice starts a fight. Open the card to see what victory pays.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/media/granary-warning-after.png&quot; alt=&quot;The open Drive off raiders card warns that it starts a fight and shows the reward on victory.&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/burning-granary.html&quot;&gt;Try the free preview&lt;/a&gt; · &lt;a href=&quot;https://www.patreon.com/massassastudio&quot;&gt;Follow Massassa Studio on Patreon&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry xml:lang="en">
     <title>Where does Slash go in Hold the Line Daily?</title>
     <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/where-slash-goes.html"/>
