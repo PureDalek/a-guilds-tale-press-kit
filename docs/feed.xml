@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>A Guild’s Tale press updates</title>
   <id>https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml</id>
-  <updated>2026-12-11T02:11:45Z</updated>
+  <updated>2026-12-11T02:50:22Z</updated>
   <subtitle>Gameplay clips and development updates for Massassa Studio’s turn-based tactics roguelite for Android.</subtitle>
   <category term="Indie games"/>
   <category term="Game development"/>
@@ -12,6 +12,17 @@
   <link rel="self" type="application/atom+xml" href="https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <entry xml:lang="en">
+    <title>Can you solve Last Watch on paper?</title>
+    <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-paper-puzzle.html"/>
+    <id>https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-paper-puzzle.html</id>
+    <published>2026-12-11T02:41:15Z</published>
+    <updated>2026-12-11T02:41:15Z</updated>
+    <category term="Daily puzzle"/>
+    <category term="Turn-based tactics"/>
+    <summary>One Last Watch board you can solve on paper. Pick who Guards in each of two rounds, then test your answer in the browser.</summary>
+    <content type="html">&lt;p&gt;Three recruits, two rounds, one survivor. Work out the order on a printable board, then try the same position in the browser.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-paper-puzzle.html&quot;&gt;Open the paper challenge&lt;/a&gt; · &lt;a href=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/last-watch.html?day=2026-12-11&quot;&gt;Play this exact board&lt;/a&gt; · &lt;a href=&quot;https://www.patreon.com/massassastudio&quot;&gt;Read free updates on Patreon&lt;/a&gt; · &lt;a href=&quot;https://www.patreon.com/checkout/massassastudio?rid=2789980&quot;&gt;Support the studio for $3 a month&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry xml:lang="en">
     <title>How we test a new Last Watch puzzle every day</title>
     <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-board-testing.html"/>
