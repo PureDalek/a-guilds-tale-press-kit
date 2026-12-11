@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we test a daily tactics board with nine possible orders | A Guild’s Tale</title>
+  <meta name="description" content="Massassa Studio explains the three checks it uses for each daily Last Watch tactics board.">
+  <link rel="canonical" href="https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-gamedev-board-checks.html">
+  <link rel="stylesheet" href="press.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap top"><a href="./">Massassa Studio</a></div></header>
+  <main class="wrap gallery h-entry">
+    <a class="u-url" href="https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-gamedev-board-checks.html" hidden></a>
+    <a class="u-bridgy-fed" href="https://fed.brid.gy/" hidden></a>
+    <h1>How we test a daily tactics board with nine possible orders</h1>
+    <div class="e-content">
+      <p>In <a href="https://puredalek.github.io/a-guilds-tale-press-kit/last-watch.html?day=2026-12-11">Last Watch</a>, you pick one of three recruits to Guard in each of two rounds. The other two Slash. That gives us at most nine complete orders to check using the same combat rules players use.</p>
+      <p>We throw away a board if someone can win in the first round, if several orders win, or if the only winning order assigns Guard to the same recruit twice. The first two checks make the result unambiguous. The third makes the second Guard choice a different decision. We ran the uniqueness check across the first 1,000 dates.</p>
+      <p>The solver tells us a board works. A playtest tells us whether people notice the clue. Even with just nine orders, do you show each attack’s target before the player commits, or let the combat recap teach the rule? I’d be interested in how other tactics developers handle that.</p>
+      <p>We’re Massassa Studio. Codex helped us build and test the browser puzzle. Here are the <a href="https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-board-testing.html">full testing notes</a> and our <a href="https://www.patreon.com/massassastudio">free A Guild’s Tale devlogs on Patreon</a>.</p>
+      <p><a href="https://lemmy.blahaj.zone/c/gamedev">@gamedev@lemmy.blahaj.zone</a></p>
+    </div>
+  </main>
+</body>
+</html>
