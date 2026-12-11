@@ -205,6 +205,11 @@ function startPage() {
   const patreonFeedback = el("patreon-feedback");
   const patreonUrl = el("patreon-url");
   if (copyPatreon) copyPatreon.hidden = window.self === window.top;
+  const patreonHeader = el("patreon-header");
+  if (patreonHeader && window.self !== window.top) {
+    patreonHeader.href = "#patreon-actions";
+    patreonHeader.removeAttribute("target");
+  }
 
   copyPatreon?.addEventListener("click", async () => {
     patreonTools.hidden = false;

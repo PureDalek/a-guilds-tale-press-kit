@@ -136,6 +136,7 @@ html[lang=fr] .intro h1, html[lang="pt-BR"] .intro h1, html[lang=de] .intro h1, 
   <strong>A Guild’s Tale</strong>
   <nav aria-label="Studio and language" data-ja-label="スタジオと言語" data-es-label="Estudio e idioma" data-fr-label="Studio et langue" data-pt-br-label="Estúdio e idioma" data-de-label="Studio und Sprache" data-ko-label="스튜디오 및 언어">
     <a href="./" target="_blank" rel="noopener">Massassa Studio</a>
+    <a id="patreon-header" data-ja="Patreon開発日誌" data-es="Diario en Patreon" data-fr="Journal sur Patreon" data-pt-br="Diário no Patreon" data-de="Entwicklertagebuch auf Patreon" data-ko="Patreon 개발 일지" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Devlogs on Patreon</a>
     <a class="language-link" href="./hold-the-line.html" hreflang="en" lang="en" hidden>English</a>
     <a class="language-link" href="?lang=ja" hreflang="ja" lang="ja">日本語</a>
     <a class="language-link" href="?lang=es" hreflang="es" lang="es">Español</a>
@@ -545,7 +546,12 @@ sharePuzzle.addEventListener("click", async () => {
 sharePuzzle.hidden = false;
 
 const copyPatreon = document.getElementById("copy-patreon");
+const patreonHeader = document.getElementById("patreon-header");
 copyPatreon.hidden = window.self === window.top;
+if (!copyPatreon.hidden) {
+  patreonHeader.href = "#patreon-actions";
+  patreonHeader.removeAttribute("target");
+}
 
 copyPatreon.addEventListener("click", async () => {
   const tools = document.getElementById("patreon-tools");
