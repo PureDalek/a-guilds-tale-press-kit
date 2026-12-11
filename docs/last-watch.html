@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the Line: Last Watch | A Guild’s Tale</title>
+<meta name="description" content="Only one recruit can Guard each round. Keep all three alive in this free daily browser tactics puzzle built for Slow Cook.">
+<meta property="og:title" content="Hold the Line: Last Watch">
+<meta property="og:description" content="One Guard and two Slashes each round. Can you keep all three recruits alive?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://puredalek.github.io/a-guilds-tale-press-kit/media/last-watch-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://puredalek.github.io/a-guilds-tale-press-kit/last-watch.html">
+<link rel="icon" href="media/studio.webp" type="image/webp">
+<style>
+:root {
+  color-scheme: dark;
+  --forest: #141e1b;
+  --shadow: #202b25;
+  --ink: #242b22;
+  --ivory: #f8e9ca;
+  --sand: #dfcb9f;
+  --line: #b49357;
+  --rust: #802f2f;
+  --teal: #144d45;
+  --gold: #ffce73;
+  --heading: Georgia, "Times New Roman", serif;
+  --body: "Trebuchet MS", Verdana, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--ivory); font: 1rem/1.45 var(--body);
+  background: radial-gradient(ellipse at top, #354431 0%, var(--forest) 65%); }
+a { color: inherit; text-underline-offset: .18em; }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { width: min(100% - 1.5rem, 54rem); margin-inline: auto; }
+.brand { padding: .8rem 0; border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; align-items: center; }
+.brand strong { font: 700 1.2rem var(--heading); }
+.brand a { color: var(--sand); font-size: .9rem; }
+.intro { padding: clamp(1.1rem, 3vw, 2.2rem) 0 .95rem; }
+h1 { margin: 0 0 .3rem; font: 700 clamp(2.5rem, 7vw, 5rem)/.95 var(--heading); letter-spacing: -.045em; }
+.intro p { margin: 0; color: var(--sand); }
+.field {
+  position: relative; isolation: isolate;
+  background: var(--shadow); border: 1px solid var(--line); border-radius: .7rem;
+  padding: clamp(.55rem, 2vw, 1.15rem);
+}
+.field::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(180deg, #17221eae, #17221ede),
+    url("media/combat-three-lanes.png") 99% 49% / 400% 300%;
+}
+.field-header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .55rem; }
+.field-header h2, .field-header p { margin: 0; }
+.field-header h2 { font: 700 clamp(1rem, 4vw, 1.35rem) var(--heading); white-space: nowrap; }
+.field-header p { color: var(--ivory); font-size: clamp(.73rem, 2.75vw, .92rem); text-align: right; }
+.lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.32rem, 1.4vw, .8rem); }
+.lane { min-width: 0; display: grid; grid-template-rows: auto auto auto; align-content: start; gap: .35rem; }
+.lane h3 { margin: 0; font-size: .78rem; color: var(--sand); text-align: center; }
+.unit { min-width: 0; padding: .2rem; background: var(--ivory); color: var(--ink); border-radius: .35rem; border: 1px solid var(--line); }
+.unit.enemy { border-color: #cc8773; background: #f1d3b7; }
+.unit.down .portrait { opacity: .53; filter: saturate(0); }
+.portrait { aspect-ratio: 172 / 124; max-height: 122px; border-radius: .2rem; background: var(--shadow) url("media/combat-three-lanes.png") no-repeat;
+  background-size: 1116.3% 871%; }
+.kestrel .portrait { background-position: 30.75% 35%; }
+.cora .portrait { background-position: 48.9% 35%; }
+.aster .portrait { background-position: 49% 12.4%; }
+.etta .portrait { background-position: 31.9% 58.1%; }
+.jory .portrait { background-position: 32.2% 80.5%; }
+.gale .portrait { background-position: 67.3% 57.5%; }
+.readout { padding: .18rem .2rem .15rem; }
+.name { margin: 0; font-size: clamp(.65rem, 2.55vw, 1.05rem); font-weight: 800; overflow-wrap: anywhere; }
+.stats { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--teal);
+  font-size: clamp(.65rem, 2.3vw, .84rem); line-height: 1.25; font-weight: 800; }
+.enemy .stats { color: var(--rust); }
+.orders { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: .18rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.orders legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.order { position: relative; min-width: 0; }
+.order input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.order span { min-height: 2.75rem; padding: .2rem .18rem; outline-offset: 2px; display: grid; place-content: center;
+  justify-items: center; border: 1px solid var(--line); border-radius: .25rem; background: var(--shadow);
+  color: var(--ivory); font-size: clamp(.68rem, 2.35vw, .88rem); line-height: 1.16; cursor: pointer; }
+.order input:checked + span { background: var(--teal); border-color: var(--gold); font-weight: 800; }
+.order input:checked + span::after { content: "✓"; position: absolute; top: .15rem; right: .25rem; color: var(--gold); font-size: .7rem; }
+.order input:focus-visible + span { outline: 3px solid var(--gold); }
+.order input:disabled + span { opacity: .65; cursor: default; }
+.order small { font-size: .7rem; }
+.action-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; padding-top: .9rem; }
+.primary, .secondary, .primary-link { min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .3rem;
+  background: var(--teal); color: var(--ivory); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; }
+.secondary { background: var(--shadow); }
+button:disabled { opacity: .64; cursor: default; }
+.primary:not(:disabled):hover, .secondary:not(:disabled):hover, .primary-link:hover { background: var(--sand); color: var(--ink); }
+.result { margin: .75rem 0 .2rem; font-weight: 700; }
+.result[data-kind="win"] { color: #b9f5d5; }
+.result[data-kind="loss"] { color: #ffb7a4; }
+.details { margin-top: .45rem; font-size: .94rem; color: var(--sand); }
+.details summary { cursor: pointer; padding-block: .28rem; width: fit-content; }
+.details p { margin: .2rem 0; }
+.details ol { margin: .25rem 0 0; padding-left: 1.5rem; }
+.footer { padding: 1.2rem 0 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.footer a:not(.primary-link) { color: var(--sand); }
+.patreon-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-width: 100%; }
+#result-links:not(:empty) { margin-top: .65rem; }
+.support-link:not([hidden]) { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--sand); }
+.share-tools { flex-basis: 100%; }
+.share-feedback { margin: .3rem 0; color: var(--sand); }
+.share-feedback:empty { margin: 0; }
+.share-text { display: block; width: 100%; min-height: 8rem; margin-top: .35rem; font: inherit; }
+#share-puzzle[hidden], .share-text[hidden] { display: none; }
+.patreon-url { width: min(100%, 28rem); margin-top: .35rem; padding: .4rem; font: inherit; }
+@media (min-width: 650px) {
+  .unit { display: grid; grid-template-columns: minmax(0, 61%) minmax(0, 1fr); align-items: center; gap: .4rem; }
+  .portrait { width: 100%; max-height: none; }
+  .name { font-size: .94rem; }
+  .stats { display: grid; gap: .18rem; padding-top: .3rem; }
+}
+@media (max-width: 420px) {
+  .field { padding-inline: .35rem; }
+  .order span { min-height: 2.85rem; }
+  .order input:checked + span::after { right: .12rem; font-size: .64rem; }
+}
+.puzzle-mode { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; margin-top: .5rem; }
+.puzzle-mode[hidden], .puzzle-mode [hidden] { display: none; }
+.puzzle-mode time { font-weight: 700; color: var(--accent, #eace9a); }
+.brand nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem .8rem; }
+:lang(ja) .name { overflow-wrap: anywhere; }
+html[lang=fr] .intro h1, html[lang="pt-BR"] .intro h1, html[lang=de] .intro h1, html[lang=ko] .intro h1 { font-size: clamp(2.1rem, 6vw, 4rem); }
+.intro h1 { font-size: clamp(2rem, 6vw, 4.25rem); }
+.lane-choice input:checked + span { background: var(--teal); border-color: var(--gold); }
+.lane-choice input:not(:checked) + span { color: var(--sand); }
+.lane-choice span { min-height: 3rem; }
+</style>
+<script defer src="last-watch.js"></script>
+</head>
+<body>
+<header class="wrap brand"><strong>A Guild’s Tale</strong><a href="./">Massassa Studio</a></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Hold the Line: Last Watch</h1>
+    <p>One recruit Guards each round. The other two Slash. Defeat the enemy in two rounds and keep everyone alive.</p>
+    <p class="puzzle-mode"><time id="puzzle-date"></time><a id="today-link" hidden>Play today’s puzzle</a></p>
+  </section>
+  <section class="field" aria-label="Three-lane battlefield">
+    <div class="field-header"><h2 id="round">Round 1 of 2</h2><p>Enemies above · Recruits below</p></div>
+    <div class="lanes" id="lanes" role="radiogroup" aria-label="Choose one recruit to Guard"></div>
+    <div class="action-bar">
+      <button type="button" class="primary" id="resolve" disabled>Resolve round</button>
+      <button type="button" class="secondary" id="restart" disabled>Restart</button>
+    </div>
+    <p class="result" id="result" aria-live="polite"></p>
+    <div id="result-links"></div>
+    <details class="details" id="battle-log" hidden>
+      <summary>Round recap</summary>
+      <ol id="events"></ol>
+    </details>
+    <details class="details">
+      <summary>How to play</summary>
+      <p>Pick one Guard. That recruit can absorb up to 3 damage this round. The other two attack, from left to right, before the enemies act.</p>
+      <p>Slash hits the enemy directly across. If that lane is empty, Slash moves to the nearest living enemy. Ties go left.</p>
+      <p>A new board opens at midnight UTC. Every player gets the same board.</p>
+    </details>
+    <noscript><p>Enable JavaScript to play.</p></noscript>
+  </section>
+  <footer class="footer">
+    <div class="patreon-actions" id="patreon-actions">
+      <a class="primary-link" id="patreon-link" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Read free devlogs on Patreon</a>
+      <a class="support-link" id="studio-supporter" href="https://www.patreon.com/checkout/massassastudio?rid=2789980" target="_blank" rel="noopener" hidden>Studio Supporter · $3/month</a>
+    </div>
+    <button type="button" class="secondary" id="share-game">Share puzzle</button>
+    <a href="hold-the-line.html?challenge=daily">Play the original daily puzzle</a>
+    <div class="share-tools">
+      <p class="share-feedback" id="share-feedback" aria-live="polite"></p>
+      <textarea class="share-text" id="share-text" readonly aria-label="Puzzle and Patreon links to share" hidden></textarea>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
