@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>A Guild’s Tale press updates</title>
   <id>https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml</id>
-  <updated>2026-12-11T00:51:24Z</updated>
+  <updated>2026-12-11T01:41:08Z</updated>
   <subtitle>Gameplay clips and development updates for Massassa Studio’s turn-based tactics roguelite for Android.</subtitle>
   <category term="Indie games"/>
   <category term="Game development"/>
@@ -46,15 +46,15 @@
     <content type="html">&lt;p&gt;Gib jedem Rekruten einen Befehl und versuche, alle drei durch zwei Runden zu bringen. Jeden Tag gibt es ein neues Spielfeld.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html?challenge=daily&amp;amp;lang=de&quot;&gt;Tagesrätsel spielen&lt;/a&gt; · &lt;a href=&quot;https://www.patreon.com/massassastudio&quot;&gt;Gratis-Entwicklertagebuch auf Patreon (Englisch)&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry xml:lang="en">
-    <title>Hold the Line Daily is on Glaze Games</title>
+    <title>Play Hold the Line Daily</title>
     <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line-on-glaze.html"/>
     <id>https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line-on-glaze.html</id>
     <published>2026-12-10T23:52:18Z</published>
-    <updated>2026-12-10T23:52:18Z</updated>
+    <updated>2026-12-11T01:41:08Z</updated>
     <category term="Browser games"/>
     <category term="Turn-based tactics"/>
-    <summary>Play Hold the Line Daily on Glaze Games. Three recruits have two rounds to clear the enemy line, and everyone plays the same board.</summary>
-    <content type="html">&lt;p&gt;Hold the Line Daily is now playable on Glaze Games. Give three recruits a Slash or Guard order and see if you can keep them all alive through two rounds. Everyone gets the same new board at midnight UTC.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://glazegames.com/game/a-guilds-tale-hold-the-line-daily?ref=dev_a-guilds-tale-hold-the-line-daily&quot;&gt;Play on Glaze Games&lt;/a&gt; · &lt;a href=&quot;https://www.patreon.com/massassastudio&quot;&gt;Read free devlogs on Patreon&lt;/a&gt;&lt;/p&gt;</content>
+    <summary>Play Hold the Line Daily on the Massassa Studio site. Three recruits have two rounds to clear the enemy line, and everyone plays the same board.</summary>
+    <content type="html">&lt;p&gt;The Glaze Games listing is currently unavailable. Play on the studio site and try to bring all three recruits through two rounds. A new board opens at midnight UTC.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html?challenge=daily&quot;&gt;Play the daily puzzle&lt;/a&gt; · &lt;a href=&quot;https://www.patreon.com/massassastudio&quot;&gt;Read free devlogs on Patreon&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 
   <entry xml:lang="pt-BR">
