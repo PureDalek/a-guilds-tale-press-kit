@@ -126,14 +126,14 @@ button:disabled { opacity: .64; cursor: default; }
 .puzzle-mode time { font-weight: 700; color: var(--accent, #eace9a); }
 .brand nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem .8rem; }
 :lang(ja) .name { overflow-wrap: anywhere; }
-html[lang=fr] .intro h1, html[lang="pt-BR"] .intro h1, html[lang=de] .intro h1 { font-size: clamp(2.1rem, 6vw, 4rem); }
+html[lang=fr] .intro h1, html[lang="pt-BR"] .intro h1, html[lang=de] .intro h1, html[lang=ko] .intro h1 { font-size: clamp(2.1rem, 6vw, 4rem); }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Hold the Line","url":"https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html","description":"A free two-round tactics puzzle inspired by A Guild’s Tale. Each recruit stays in a fixed lane. Assign Slash or Guard to all three, resolve the round, and clear the enemies with everyone alive. Play a shared board that changes daily at midnight UTC.","image":"https://puredalek.github.io/a-guilds-tale-press-kit/media/hold-the-line-cover.png","genre":["Puzzle","Turn-based tactics"],"gamePlatform":"Web browser","playMode":"https://schema.org/SinglePlayer","inLanguage":["en","es","ja","fr","pt-BR","de"],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Massassa Studio","url":"https://puredalek.github.io/a-guilds-tale-press-kit/","sameAs":"https://www.patreon.com/massassastudio"},"potentialAction":[{"@type":"PlayAction","name":"Play the original puzzle","target":"https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html"},{"@type":"PlayAction","name":"Play the daily puzzle","target":"https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html?challenge=daily"}],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"featureList":["Mouse, touch, or keyboard controls","Use Z for Slash, X for Guard and Enter to resolve","A shared daily board that resets at midnight UTC","Share the result without spoilers"],"gameTip":{"@type":"CreativeWork","name":"Where does Slash go?","url":"https://puredalek.github.io/a-guilds-tale-press-kit/where-slash-goes.html"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Hold the Line","url":"https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html","description":"A free two-round tactics puzzle inspired by A Guild’s Tale. Each recruit stays in a fixed lane. Assign Slash or Guard to all three, resolve the round, and clear the enemies with everyone alive. Play a shared board that changes daily at midnight UTC.","image":"https://puredalek.github.io/a-guilds-tale-press-kit/media/hold-the-line-cover.png","genre":["Puzzle","Turn-based tactics"],"gamePlatform":"Web browser","playMode":"https://schema.org/SinglePlayer","inLanguage":["en","es","ja","fr","pt-BR","de","ko"],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Massassa Studio","url":"https://puredalek.github.io/a-guilds-tale-press-kit/","sameAs":"https://www.patreon.com/massassastudio"},"potentialAction":[{"@type":"PlayAction","name":"Play the original puzzle","target":"https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html"},{"@type":"PlayAction","name":"Play the daily puzzle","target":"https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html?challenge=daily"}],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"featureList":["Mouse, touch, or keyboard controls","Use Z for Slash, X for Guard and Enter to resolve","A shared daily board that resets at midnight UTC","Share the result without spoilers"],"gameTip":{"@type":"CreativeWork","name":"Where does Slash go?","url":"https://puredalek.github.io/a-guilds-tale-press-kit/where-slash-goes.html"}}</script>
 </head>
 <body>
 <header class="wrap brand">
   <strong>A Guild’s Tale</strong>
-  <nav aria-label="Studio and language" data-ja-label="スタジオと言語" data-es-label="Estudio e idioma" data-fr-label="Studio et langue" data-pt-br-label="Estúdio e idioma" data-de-label="Studio und Sprache">
+  <nav aria-label="Studio and language" data-ja-label="スタジオと言語" data-es-label="Estudio e idioma" data-fr-label="Studio et langue" data-pt-br-label="Estúdio e idioma" data-de-label="Studio und Sprache" data-ko-label="스튜디오 및 언어">
     <a href="./" target="_blank" rel="noopener">Massassa Studio</a>
     <a class="language-link" href="./hold-the-line.html" hreflang="en" lang="en" hidden>English</a>
     <a class="language-link" href="?lang=ja" hreflang="ja" lang="ja">日本語</a>
@@ -141,76 +141,78 @@ html[lang=fr] .intro h1, html[lang="pt-BR"] .intro h1, html[lang=de] .intro h1 {
     <a class="language-link" href="?lang=fr" hreflang="fr" lang="fr">Français</a>
     <a class="language-link" href="?lang=pt-BR" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
     <a class="language-link" href="?lang=de" hreflang="de" lang="de">Deutsch</a>
+    <a class="language-link" href="?lang=ko" hreflang="ko" lang="ko">한국어</a>
   </nav>
 </header>
 <main class="wrap">
   <div class="intro">
-    <h1 data-ja="ホールド・ザ・ライン" data-es="Mantén la línea" data-fr="Tenir la ligne" data-pt-br="Mantenha a linha" data-de="Halt die Stellung">Hold the Line</h1>
-    <p data-ja="2ラウンド以内に敵を倒し、新兵3人全員を生還させよう。" data-es="Derrota al enemigo en dos rondas y mantén con vida a los tres reclutas." data-fr="Battez les ennemis en deux tours et gardez les trois recrues en vie." data-pt-br="Derrote os inimigos em duas rodadas e mantenha os três recrutas vivos." data-de="Besiege die Gegner in zwei Runden. Alle drei Rekruten müssen überleben.">Defeat the enemy in two rounds. Keep all three recruits alive.</p>
+    <h1 data-ja="ホールド・ザ・ライン" data-es="Mantén la línea" data-fr="Tenir la ligne" data-pt-br="Mantenha a linha" data-de="Halt die Stellung" data-ko="전선을 지켜라">Hold the Line</h1>
+    <p data-ja="2ラウンド以内に敵を倒し、新兵3人全員を生還させよう。" data-es="Derrota al enemigo en dos rondas y mantén con vida a los tres reclutas." data-fr="Battez les ennemis en deux tours et gardez les trois recrues en vie." data-pt-br="Derrote os inimigos em duas rodadas e mantenha os três recrutas vivos." data-de="Besiege die Gegner in zwei Runden. Alle drei Rekruten müssen überleben." data-ko="두 라운드 안에 적을 모두 쓰러뜨리세요. 신병 세 명이 모두 살아남아야 합니다.">Defeat the enemy in two rounds. Keep all three recruits alive.</p>
     <div class="puzzle-mode" id="puzzle-mode" hidden>
       <time id="puzzle-date" hidden></time>
       <a id="today-link" href="?challenge=daily">Play today’s puzzle</a>
       <a id="classic-link" href="hold-the-line.html" hidden>Try the original</a>
     </div>
   </div>
-  <section class="field" aria-label="Three-lane battlefield" data-ja-label="3つの列に分かれた戦場" data-es-label="Campo de batalla de tres carriles" data-fr-label="Champ de bataille à trois lignes" data-pt-br-label="Campo de batalha com três linhas" data-de-label="Schlachtfeld mit drei Spuren">
+  <section class="field" aria-label="Three-lane battlefield" data-ja-label="3つの列に分かれた戦場" data-es-label="Campo de batalla de tres carriles" data-fr-label="Champ de bataille à trois lignes" data-pt-br-label="Campo de batalha com três linhas" data-de-label="Schlachtfeld mit drei Spuren" data-ko-label="세 줄로 나뉜 전장">
     <div class="field-header">
       <h2 id="round">Round 1 of 2</h2>
-      <p data-ja="上段：敵　下段：味方" data-es="Enemigos arriba · Aliados abajo" data-fr="Ennemis en haut · Alliés en bas" data-pt-br="Inimigos em cima · Aliados embaixo" data-de="Gegner oben · Verbündete unten">Enemies above · Allies below</p>
+      <p data-ja="上段：敵　下段：味方" data-es="Enemigos arriba · Aliados abajo" data-fr="Ennemis en haut · Alliés en bas" data-pt-br="Inimigos em cima · Aliados embaixo" data-de="Gegner oben · Verbündete unten" data-ko="위쪽은 적 · 아래쪽은 아군">Enemies above · Allies below</p>
     </div>
     <div class="lanes" id="lanes"></div>
     <div class="action-bar">
-      <button type="button" class="primary" id="resolve" data-ja="ラウンドを進める" data-es="Resolver ronda" data-fr="Résoudre le tour" data-pt-br="Resolver rodada" data-de="Runde ausführen" disabled>Resolve round</button>
-      <button type="button" class="secondary" id="restart" data-ja="やり直す" data-es="Reiniciar" data-fr="Recommencer" data-pt-br="Recomeçar" data-de="Neu starten" disabled>Restart</button>
+      <button type="button" class="primary" id="resolve" data-ja="ラウンドを進める" data-es="Resolver ronda" data-fr="Résoudre le tour" data-pt-br="Resolver rodada" data-de="Runde ausführen" data-ko="라운드 진행" disabled>Resolve round</button>
+      <button type="button" class="secondary" id="restart" data-ja="やり直す" data-es="Reiniciar" data-fr="Recommencer" data-pt-br="Recomeçar" data-de="Neu starten" data-ko="다시 시작" disabled>Restart</button>
     </div>
     <p class="result" id="result" role="status" aria-live="polite">Choose one order for each recruit.</p>
     <div id="result-links"></div>
     <details class="details" id="battle-log" hidden>
-      <summary data-ja="戦闘の記録" data-es="Resumen de la ronda" data-fr="Compte rendu du tour" data-pt-br="Resumo da rodada" data-de="Rundenprotokoll">Round recap</summary>
+      <summary data-ja="戦闘の記録" data-es="Resumen de la ronda" data-fr="Compte rendu du tour" data-pt-br="Resumo da rodada" data-de="Rundenprotokoll" data-ko="전투 기록">Round recap</summary>
       <ol id="events"></ol>
     </details>
     <details class="details">
-      <summary data-ja="遊び方" data-es="Cómo jugar" data-fr="Comment jouer" data-pt-br="Como jogar" data-de="So spielst du">How to play</summary>
-      <p data-ja="新兵はそれぞれの列にとどまります。新兵ごとに斬撃か防御を選び、ラウンドを進めます。味方が左から順に行動し、その後に敵が行動します。" data-es="Cada recluta permanece en su carril. Elige Atacar o Defender para cada uno y resuelve la ronda. Tu compañía actúa primero, de izquierda a derecha." data-fr="Chaque recrue reste sur sa ligne. Choisissez Frapper ou Parer pour chacune, puis résolvez le tour. Vos recrues agissent en premier, de gauche à droite." data-pt-br="Cada recruta fica na sua linha. Escolha Atacar ou Defender para cada um e resolva a rodada. Seus recrutas agem primeiro, da esquerda para a direita." data-de="Jeder Rekrut bleibt auf seiner Spur. Wähle für jeden Angriff oder Abwehr und führe die Runde aus. Deine Rekruten handeln zuerst, von links nach rechts.">Each recruit stays in their lane. Choose Slash or Guard for each, then resolve the round. Your company acts first, from left to right.</p>
-      <p data-ja="斬撃は同じ列の敵を狙います。その列に敵がいなければ、最も近い敵を狙います。同じ距離なら左が優先です。防御はそのラウンド中に受けるダメージを最大3軽減します。" data-es="Atacar apunta al enemigo del mismo carril o al más cercano si el carril está vacío. Si hay empate, se elige el de la izquierda. Defender absorbe hasta 3 puntos de daño durante esa ronda." data-fr="Frapper vise l’ennemi de la même ligne. Si elle est vide, la recrue vise l’ennemi le plus proche. À distance égale, elle vise à gauche. Parer absorbe jusqu’à 3 points de dégâts pendant le tour." data-pt-br="Atacar mira no inimigo da mesma linha. Se a linha estiver vazia, o golpe vai para o inimigo vivo mais próximo. Em caso de empate, o da esquerda tem prioridade. Defender absorve até 3 pontos de dano naquela rodada." data-de="Ein Angriff trifft den Gegner auf derselben Spur. Ist sie leer, trifft er den nächsten lebenden Gegner. Bei gleichem Abstand geht der Angriff nach links. Abwehr fängt in dieser Runde bis zu 3 Schadenspunkte ab.">Slash hits the enemy in the same lane, or the closest enemy if that lane is empty. Ties go left. Guard absorbs up to 3 damage that round.</p>
-      <p data-ja="キーボード操作：Enterで最初の新兵を選択し、Zで斬撃、Xで防御。3人分の指示を選んだらEnterでラウンドを進めます。" data-es="Teclado: pulsa Enter para seleccionar al primer recluta. Usa Z para atacar o X para defender. Cuando hayas dado las tres órdenes, pulsa Enter para resolver la ronda." data-fr="Au clavier, appuyez sur Entrée pour sélectionner la première recrue. Utilisez Z pour frapper et X pour parer. Après les trois ordres, appuyez sur Entrée pour résoudre le tour." data-pt-br="No teclado, pressione Enter para selecionar o primeiro recruta. Use Z para atacar e X para defender. Depois de dar as três ordens, pressione Enter para resolver a rodada." data-de="Mit der Tastatur: Wähle mit Enter den ersten Rekruten, dann mit Z Angriff oder mit X Abwehr. Drücke nach allen drei Befehlen Enter, um die Runde auszuführen.">Keyboard: press Enter to focus the first recruit. Press Z for Slash or X for Guard. After all three orders, press Enter to resolve.</p>
+      <summary data-ja="遊び方" data-es="Cómo jugar" data-fr="Comment jouer" data-pt-br="Como jogar" data-de="So spielst du" data-ko="게임 방법">How to play</summary>
+      <p data-ja="新兵はそれぞれの列にとどまります。新兵ごとに斬撃か防御を選び、ラウンドを進めます。味方が左から順に行動し、その後に敵が行動します。" data-es="Cada recluta permanece en su carril. Elige Atacar o Defender para cada uno y resuelve la ronda. Tu compañía actúa primero, de izquierda a derecha." data-fr="Chaque recrue reste sur sa ligne. Choisissez Frapper ou Parer pour chacune, puis résolvez le tour. Vos recrues agissent en premier, de gauche à droite." data-pt-br="Cada recruta fica na sua linha. Escolha Atacar ou Defender para cada um e resolva a rodada. Seus recrutas agem primeiro, da esquerda para a direita." data-de="Jeder Rekrut bleibt auf seiner Spur. Wähle für jeden Angriff oder Abwehr und führe die Runde aus. Deine Rekruten handeln zuerst, von links nach rechts." data-ko="신병은 자기 줄에서 움직이지 않습니다. 각 신병에게 공격 또는 방어를 지시하고 라운드를 진행하세요. 아군이 왼쪽부터 차례대로 행동한 뒤 적이 행동합니다.">Each recruit stays in their lane. Choose Slash or Guard for each, then resolve the round. Your company acts first, from left to right.</p>
+      <p data-ja="斬撃は同じ列の敵を狙います。その列に敵がいなければ、最も近い敵を狙います。同じ距離なら左が優先です。防御はそのラウンド中に受けるダメージを最大3軽減します。" data-es="Atacar apunta al enemigo del mismo carril o al más cercano si el carril está vacío. Si hay empate, se elige el de la izquierda. Defender absorbe hasta 3 puntos de daño durante esa ronda." data-fr="Frapper vise l’ennemi de la même ligne. Si elle est vide, la recrue vise l’ennemi le plus proche. À distance égale, elle vise à gauche. Parer absorbe jusqu’à 3 points de dégâts pendant le tour." data-pt-br="Atacar mira no inimigo da mesma linha. Se a linha estiver vazia, o golpe vai para o inimigo vivo mais próximo. Em caso de empate, o da esquerda tem prioridade. Defender absorve até 3 pontos de dano naquela rodada." data-de="Ein Angriff trifft den Gegner auf derselben Spur. Ist sie leer, trifft er den nächsten lebenden Gegner. Bei gleichem Abstand geht der Angriff nach links. Abwehr fängt in dieser Runde bis zu 3 Schadenspunkte ab." data-ko="공격은 같은 줄에 있는 적을 노립니다. 같은 줄에 적이 없으면 살아 있는 적 중 가장 가까운 적을 공격합니다. 거리가 같으면 왼쪽의 적을 먼저 노립니다. 방어는 이번 라운드에 받는 피해를 최대 3까지 막습니다.">Slash hits the enemy in the same lane, or the closest enemy if that lane is empty. Ties go left. Guard absorbs up to 3 damage that round.</p>
+      <p data-ja="キーボード操作：Enterで最初の新兵を選択し、Zで斬撃、Xで防御。3人分の指示を選んだらEnterでラウンドを進めます。" data-es="Teclado: pulsa Enter para seleccionar al primer recluta. Usa Z para atacar o X para defender. Cuando hayas dado las tres órdenes, pulsa Enter para resolver la ronda." data-fr="Au clavier, appuyez sur Entrée pour sélectionner la première recrue. Utilisez Z pour frapper et X pour parer. Après les trois ordres, appuyez sur Entrée pour résoudre le tour." data-pt-br="No teclado, pressione Enter para selecionar o primeiro recruta. Use Z para atacar e X para defender. Depois de dar as três ordens, pressione Enter para resolver a rodada." data-de="Mit der Tastatur: Wähle mit Enter den ersten Rekruten, dann mit Z Angriff oder mit X Abwehr. Drücke nach allen drei Befehlen Enter, um die Runde auszuführen." data-ko="키보드로 플레이하려면 Enter로 첫 신병을 선택하세요. Z는 공격, X는 방어입니다. 세 명에게 모두 지시한 뒤 Enter를 눌러 라운드를 진행하세요.">Keyboard: press Enter to focus the first recruit. Press Z for Slash or X for Guard. After all three orders, press Enter to resolve.</p>
     </details>
     <noscript><p>Enable JavaScript to play. / 遊ぶにはJavaScriptを有効にしてください。 / Activa JavaScript para jugar. / Activez JavaScript pour jouer.</p></noscript>
   </section>
   <footer class="footer">
     <div class="patreon-actions" id="patreon-actions">
-      <a class="primary-link" id="patreon-link" data-ja="Patreonで無料の開発日誌を読む" data-es="Lee gratis el diario de desarrollo en Patreon" data-fr="Lire le journal gratuit sur Patreon (en anglais)" data-pt-br="Leia o diário de desenvolvimento grátis no Patreon (em inglês)" data-de="Gratis-Entwicklertagebuch auf Patreon lesen (Englisch)" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Follow free on Patreon</a>
-      <a class="support-link" id="studio-supporter" data-ja="Studio Supporter · 月額3米ドル" data-es="Studio Supporter · 3 USD/mes" data-fr="Studio Supporter · 3 $ US/mois" data-pt-br="Studio Supporter · US$ 3 por mês" data-de="Studio Supporter · 3 US-Dollar pro Monat" href="https://www.patreon.com/checkout/massassastudio?rid=2789980" target="_blank" rel="noopener" hidden>Studio Supporter · US$3/month</a>
-      <button type="button" class="secondary" id="copy-patreon" data-ja="Patreonリンクをコピー" data-es="Copiar enlace de Patreon" data-fr="Copier le lien Patreon" data-pt-br="Copiar link do Patreon" data-de="Patreon-Link kopieren" hidden>Copy Patreon link</button>
+      <a class="primary-link" id="patreon-link" data-ja="Patreonで無料の開発日誌を読む" data-es="Lee gratis el diario de desarrollo en Patreon" data-fr="Lire le journal gratuit sur Patreon (en anglais)" data-pt-br="Leia o diário de desenvolvimento grátis no Patreon (em inglês)" data-de="Gratis-Entwicklertagebuch auf Patreon lesen (Englisch)" data-ko="Patreon에서 무료 개발 일지 읽기 (영어)" href="https://www.patreon.com/massassastudio" target="_blank" rel="noopener">Follow free on Patreon</a>
+      <a class="support-link" id="studio-supporter" data-ja="Studio Supporter · 月額3米ドル" data-es="Studio Supporter · 3 USD/mes" data-fr="Studio Supporter · 3 $ US/mois" data-pt-br="Studio Supporter · US$ 3 por mês" data-de="Studio Supporter · 3 US-Dollar pro Monat" data-ko="스튜디오 후원자 · 월 3달러(USD)" href="https://www.patreon.com/checkout/massassastudio?rid=2789980" target="_blank" rel="noopener" hidden>Studio Supporter · US$3/month</a>
+      <button type="button" class="secondary" id="copy-patreon" data-ja="Patreonリンクをコピー" data-es="Copiar enlace de Patreon" data-fr="Copier le lien Patreon" data-pt-br="Copiar link do Patreon" data-de="Patreon-Link kopieren" data-ko="Patreon 링크 복사" hidden>Copy Patreon link</button>
       <div class="share-tools" id="patreon-tools" hidden>
         <p class="share-feedback" id="patreon-feedback" role="status"></p>
-        <input class="patreon-url" id="patreon-url" type="text" aria-label="Patreon link" data-ja-label="Patreonリンク" data-es-label="Enlace de Patreon" data-fr-label="Lien Patreon" data-pt-br-label="Link do Patreon" data-de-label="Patreon-Link" readonly hidden>
+        <input class="patreon-url" id="patreon-url" type="text" aria-label="Patreon link" data-ja-label="Patreonリンク" data-es-label="Enlace de Patreon" data-fr-label="Lien Patreon" data-pt-br-label="Link do Patreon" data-de-label="Patreon-Link" data-ko-label="Patreon 링크" readonly hidden>
       </div>
     </div>
-    <a href="burning-granary.html" data-ja="燃える穀物庫の事件を体験する（英語）" data-es="Juega el encuentro del granero en llamas (en inglés)" data-fr="Essayer l’épisode du grenier en flammes (en anglais)" data-pt-br="Jogue o encontro do celeiro em chamas (em inglês)" data-de="Die Begegnung am brennenden Kornspeicher spielen (Englisch)" target="_blank" rel="noopener">Try the Burning Granary encounter</a>
-    <a href="https://randomwebgame.com/" data-ja="ランダムなブラウザゲームで遊ぶ（英語）" data-es="Juega un juego de navegador al azar (en inglés)" data-fr="Essayer un jeu au hasard (en anglais)" data-pt-br="Jogue um jogo aleatório no navegador (em inglês)" data-de="Ein zufälliges Browserspiel spielen (Englisch)" target="_blank" rel="noopener">Play a random web game</a>
+    <a href="burning-granary.html" data-ja="燃える穀物庫の事件を体験する（英語）" data-es="Juega el encuentro del granero en llamas (en inglés)" data-fr="Essayer l’épisode du grenier en flammes (en anglais)" data-pt-br="Jogue o encontro do celeiro em chamas (em inglês)" data-de="Die Begegnung am brennenden Kornspeicher spielen (Englisch)" data-ko="불타는 곡물 창고 플레이 (영어)" target="_blank" rel="noopener">Try the Burning Granary encounter</a>
+    <a href="https://randomwebgame.com/" data-ja="ランダムなブラウザゲームで遊ぶ（英語）" data-es="Juega un juego de navegador al azar (en inglés)" data-fr="Essayer un jeu au hasard (en anglais)" data-pt-br="Jogue um jogo aleatório no navegador (em inglês)" data-de="Ein zufälliges Browserspiel spielen (Englisch)" data-ko="무작위 브라우저 게임 플레이 (영어)" target="_blank" rel="noopener">Play a random web game</a>
     <button type="button" class="secondary" id="share-puzzle" hidden>Share puzzle</button>
     <div class="share-tools" id="share-tools" hidden>
       <p class="share-feedback" id="share-feedback" role="status"></p>
-      <textarea class="share-text" id="share-text" aria-label="Puzzle and Patreon links to share" data-ja-label="共有用のゲームとPatreonへのリンク" data-es-label="Enlaces del juego y de Patreon para compartir" data-fr-label="Liens du jeu et du Patreon à partager" data-pt-br-label="Links do jogo e do Patreon para compartilhar" data-de-label="Links zum Rätsel und zu Patreon zum Teilen" readonly hidden></textarea>
+      <textarea class="share-text" id="share-text" aria-label="Puzzle and Patreon links to share" data-ja-label="共有用のゲームとPatreonへのリンク" data-es-label="Enlaces del juego y de Patreon para compartir" data-fr-label="Liens du jeu et du Patreon à partager" data-pt-br-label="Links do jogo e do Patreon para compartilhar" data-de-label="Links zum Rätsel und zu Patreon zum Teilen" data-ko-label="공유할 퍼즐과 Patreon 링크" readonly hidden></textarea>
     </div>
   </footer>
 </main>
 <script>
 const parameters = new URLSearchParams(location.search);
 const requestedLanguage = parameters.get("lang");
-const language = ["ja", "es", "fr", "pt-BR", "de"].includes(requestedLanguage) ? requestedLanguage : "en";
-const localized = (english, japanese, spanish = english, french = english, portuguese = english, german = english) => {
+const language = ["ja", "es", "fr", "pt-BR", "de", "ko"].includes(requestedLanguage) ? requestedLanguage : "en";
+const localized = (english, japanese, spanish = english, french = english, portuguese = english, german = english, korean = english) => {
   switch (language) {
     case "ja": return japanese;
     case "es": return spanish;
     case "fr": return french;
     case "pt-BR": return portuguese;
     case "de": return german;
+    case "ko": return korean;
     default: return english;
   }
 };
-const gameTitle = localized("Hold the Line | A Guild’s Tale", "ホールド・ザ・ライン | A Guild’s Tale", "Mantén la línea | A Guild’s Tale", "Tenir la ligne | A Guild’s Tale", "Mantenha a linha | A Guild’s Tale", "Halt die Stellung | A Guild’s Tale");
+const gameTitle = localized("Hold the Line | A Guild’s Tale", "ホールド・ザ・ライン | A Guild’s Tale", "Mantén la línea | A Guild’s Tale", "Tenir la ligne | A Guild’s Tale", "Mantenha a linha | A Guild’s Tale", "Halt die Stellung | A Guild’s Tale", "전선을 지켜라 | A Guild’s Tale");
 
 if (language !== "en") {
   document.documentElement.lang = language;
@@ -238,7 +240,7 @@ const shareTitle = isDaily ? localized(
   "Hold the Line Daily | A Guild’s Tale",
   "ホールド・ザ・ライン 今日のパズル | A Guild’s Tale",
   "Mantén la línea · Reto diario | A Guild’s Tale",
-  "Tenir la ligne · Défi du jour | A Guild’s Tale", "Mantenha a linha · Desafio diário | A Guild’s Tale", "Halt die Stellung · Tagesrätsel | A Guild’s Tale"
+  "Tenir la ligne · Défi du jour | A Guild’s Tale", "Mantenha a linha · Desafio diário | A Guild’s Tale", "Halt die Stellung · Tagesrätsel | A Guild’s Tale", "전선을 지켜라 · 오늘의 퍼즐 | A Guild’s Tale"
 ) : gameTitle;
 
 function gameUrl(locale, daily = false, date = "") {
@@ -251,12 +253,12 @@ function gameUrl(locale, daily = false, date = "") {
 
 const todayLink = document.getElementById("today-link");
 todayLink.href = gameUrl(language, true);
-todayLink.textContent = localized("Play today’s puzzle", "今日のパズルに挑戦", "Juega el reto de hoy", "Jouer au défi du jour", "Jogar o desafio de hoje", "Das heutige Rätsel spielen");
+todayLink.textContent = localized("Play today’s puzzle", "今日のパズルに挑戦", "Juega el reto de hoy", "Jouer au défi du jour", "Jogar o desafio de hoje", "Das heutige Rätsel spielen", "오늘의 퍼즐 플레이");
 document.getElementById("puzzle-mode").hidden = false;
 
 if (isDaily) {
   document.title = shareTitle;
-  document.querySelector(".intro h1").textContent = localized("Hold the Line Daily", "ホールド・ザ・ライン 今日のパズル", "Mantén la línea · Reto diario", "Tenir la ligne · Défi du jour", "Mantenha a linha · Desafio diário", "Halt die Stellung · Tagesrätsel");
+  document.querySelector(".intro h1").textContent = localized("Hold the Line Daily", "ホールド・ザ・ライン 今日のパズル", "Mantén la línea · Reto diario", "Tenir la ligne · Défi du jour", "Mantenha a linha · Desafio diário", "Halt die Stellung · Tagesrätsel", "전선을 지켜라 · 오늘의 퍼즐");
   const date = document.getElementById("puzzle-date");
   date.dateTime = dailyDay;
   date.textContent = new Intl.DateTimeFormat(language, {
@@ -267,7 +269,7 @@ if (isDaily) {
 
   const classicLink = document.getElementById("classic-link");
   classicLink.href = gameUrl(language);
-  classicLink.textContent = localized("Try the original", "オリジナル版で遊ぶ", "Juega el original", "Jouer au défi original", "Jogar o desafio original", "Das Originalrätsel spielen");
+  classicLink.textContent = localized("Try the original", "オリジナル版で遊ぶ", "Juega el original", "Jouer au défi original", "Jogar o desafio original", "Das Originalrätsel spielen", "기본 퍼즐 플레이");
   classicLink.hidden = false;
 }
 
@@ -322,7 +324,7 @@ function createBattle(party = recruits, foes = enemies) {
     round: 1,
     outcome: "",
     log: [],
-    message: localized("Choose one order for each recruit.", "新兵ごとに行動を1つ選んでください。", "Elige una orden para cada recluta.", "Choisissez un ordre pour chaque recrue.", "Dê uma ordem para cada recruta.", "Gib jedem Rekruten einen Befehl.")
+    message: localized("Choose one order for each recruit.", "新兵ごとに行動を1つ選んでください。", "Elige una orden para cada recluta.", "Choisissez un ordre pour chaque recrue.", "Dê uma ordem para cada recruta.", "Gib jedem Rekruten einen Befehl.", "신병마다 지시를 하나씩 선택하세요.")
   };
 }
 
@@ -349,10 +351,10 @@ function attack(attacker, defenders, lane, log) {
   let line = localized(
     attacker.name + " hit " + target.name + " for " + damage + ".",
     attacker.name + "は" + target.name + "に" + damage + "ダメージ。", attacker.name + " infligió " + damage + " de daño a " + target.name + ".",
-    attacker.name + " inflige " + damage + " points de dégâts à " + target.name + ".", attacker.name + " causou " + damage + " de dano em " + target.name + ".", attacker.name + " trifft " + target.name + " für " + damage + " Schaden."
+    attacker.name + " inflige " + damage + " points de dégâts à " + target.name + ".", attacker.name + " causou " + damage + " de dano em " + target.name + ".", attacker.name + " trifft " + target.name + " für " + damage + " Schaden.", attacker.name + " → " + target.name + " · 피해 " + damage + "."
   );
-  if (blocked) line += localized(" " + target.name + " blocked " + blocked + ".", target.name + "はダメージを" + blocked + "軽減。", " " + target.name + " bloqueó " + blocked + " de daño.", " " + target.name + " bloque " + blocked + " points de dégâts.", " " + target.name + " bloqueou " + blocked + " de dano.", " " + target.name + " fängt " + blocked + " Schaden ab.");
-  if (!target.hp) line += localized(" " + target.name + " fell.", target.name + "は戦闘不能。", " " + target.name + " cayó.", " " + target.name + " tombe au combat.", " " + target.name + " caiu em combate.", " " + target.name + " fällt.");
+  if (blocked) line += localized(" " + target.name + " blocked " + blocked + ".", target.name + "はダメージを" + blocked + "軽減。", " " + target.name + " bloqueó " + blocked + " de daño.", " " + target.name + " bloque " + blocked + " points de dégâts.", " " + target.name + " bloqueou " + blocked + " de dano.", " " + target.name + " fängt " + blocked + " Schaden ab.", " " + target.name + "의 방어로 피해 " + blocked + "을 막았습니다.");
+  if (!target.hp) line += localized(" " + target.name + " fell.", target.name + "は戦闘不能。", " " + target.name + " cayó.", " " + target.name + " tombe au combat.", " " + target.name + " caiu em combate.", " " + target.name + " fällt.", " " + target.name + " 전투 불능.");
   log.push(line);
 }
 
@@ -364,7 +366,7 @@ function resolveRound(state) {
   for (const [lane, recruit] of party.entries()) {
     if (state.orders[lane] === "guard") {
       recruit.block = guardAmount;
-      log.push(localized(recruit.name + " gained " + guardAmount + " Block.", recruit.name + "はブロックを" + guardAmount + "獲得。", recruit.name + " ganó " + guardAmount + " de bloqueo.", recruit.name + " gagne " + guardAmount + " points de garde.", recruit.name + " ganhou " + guardAmount + " pontos de bloqueio.", recruit.name + " erhält " + guardAmount + " Abwehr."));
+      log.push(localized(recruit.name + " gained " + guardAmount + " Block.", recruit.name + "はブロックを" + guardAmount + "獲得。", recruit.name + " ganó " + guardAmount + " de bloqueo.", recruit.name + " gagne " + guardAmount + " points de garde.", recruit.name + " ganhou " + guardAmount + " pontos de bloqueio.", recruit.name + " erhält " + guardAmount + " Abwehr.", recruit.name + " · 방어 +" + guardAmount + "."));
     } else {
       attack(recruit, foes, lane, log);
     }
@@ -382,18 +384,18 @@ function resolveRound(state) {
     next.message = localized(
       loss.name + " fell. Restart to try a different set of orders.",
       loss.name + "が戦闘不能。やり直して別の指示を試してください。", loss.name + " cayó. Reinicia para probar otras órdenes.",
-      loss.name + " est tombé au combat. Recommencez pour essayer d’autres ordres.", loss.name + " caiu em combate. Recomece para tentar outras ordens.", loss.name + " ist gefallen. Starte neu und versuche andere Befehle."
+      loss.name + " est tombé au combat. Recommencez pour essayer d’autres ordres.", loss.name + " caiu em combate. Recomece para tentar outras ordens.", loss.name + " ist gefallen. Starte neu und versuche andere Befehle.", loss.name + " 전투 불능. 다시 시작해 다른 지시를 내려 보세요."
     );
   } else if (!enemiesRemain) {
     next.outcome = "win";
-    next.message = localized("Line held. All three recruits survived.", "防衛成功。新兵3人全員が生還しました。", "¡Línea defendida! Los tres reclutas sobrevivieron.", "La ligne a tenu. Les trois recrues ont survécu.", "Linha defendida. Os três recrutas sobreviveram.", "Stellung gehalten. Alle drei Rekruten haben überlebt.");
+    next.message = localized("Line held. All three recruits survived.", "防衛成功。新兵3人全員が生還しました。", "¡Línea defendida! Los tres reclutas sobrevivieron.", "La ligne a tenu. Les trois recrues ont survécu.", "Linha defendida. Os três recrutas sobreviveram.", "Stellung gehalten. Alle drei Rekruten haben überlebt.", "전선을 지켰습니다. 신병 세 명이 모두 살아남았습니다.");
   } else if (state.round === roundsAllowed) {
     next.outcome = "loss";
-    next.message = localized("Time ran out. Restart to find a way through in two rounds.", "2ラウンドが終了。やり直して別の作戦を試してください。", "Se acabaron las dos rondas. Reinicia para probar otra estrategia.", "Les deux tours sont terminés. Recommencez pour essayer une autre stratégie.", "As duas rodadas acabaram. Recomece para tentar outra estratégia.", "Zwei Runden sind vorbei. Starte neu und versuche eine andere Strategie.");
+    next.message = localized("Time ran out. Restart to find a way through in two rounds.", "2ラウンドが終了。やり直して別の作戦を試してください。", "Se acabaron las dos rondas. Reinicia para probar otra estrategia.", "Les deux tours sont terminés. Recommencez pour essayer une autre stratégie.", "As duas rodadas acabaram. Recomece para tentar outra estratégia.", "Zwei Runden sind vorbei. Starte neu und versuche eine andere Strategie.", "두 라운드가 끝났습니다. 다시 시작해 다른 전략을 시도하세요.");
   } else {
     next.round += 1;
     next.orders = recruits.map(() => null);
-    next.message = localized("Round 2. Pick your final orders.", "第2ラウンド。最後の指示を選んでください。", "Ronda 2. Elige tus últimas órdenes.", "Tour 2. Choisissez vos derniers ordres.", "Rodada 2. Escolha as últimas ordens.", "Runde 2. Wähle deine letzten Befehle.");
+    next.message = localized("Round 2. Pick your final orders.", "第2ラウンド。最後の指示を選んでください。", "Ronda 2. Elige tus últimas órdenes.", "Tour 2. Choisissez vos derniers ordres.", "Rodada 2. Escolha as últimas ordens.", "Runde 2. Wähle deine letzten Befehle.", "2라운드입니다. 마지막 지시를 선택하세요.");
   }
   return next;
 }
@@ -446,34 +448,34 @@ function createDailyBoard(day) {
 }
 
 function unitCard(unit, side) {
-  const status = unit.hp > 0 ? unit.hp + "/" + unit.maxHp + localized(" HP", " HP", " HP", " PV", " PV", " LP") : localized("Fallen", "戦闘不能", "Caído", "Hors combat", "Fora de combate", "Gefallen");
+  const status = unit.hp > 0 ? unit.hp + "/" + unit.maxHp + localized(" HP", " HP", " HP", " PV", " PV", " LP", " HP") : localized("Fallen", "戦闘不能", "Caído", "Hors combat", "Fora de combate", "Gefallen", "전투 불능");
   return '<div class="unit ' + side + ' ' + unit.portrait + (unit.hp ? "" : " down") + '">' +
     '<div class="portrait" aria-hidden="true"></div><div class="readout">' +
     '<p class="name">' + unit.name + '</p><p class="stats"><span>' + status +
-    '</span><span>' + unit.attack + localized(' ATK', ' 攻撃', ' ATQ', ' ATQ', " ATQ", " ANG") + '</span></p></div></div>';
+    '</span><span>' + unit.attack + localized(' ATK', ' 攻撃', ' ATQ', ' ATQ', " ATQ", " ANG", " 공격력") + '</span></p></div></div>';
 }
 
 function orderControl(lane, type, points) {
   const selected = battle.orders[lane] === type ? " checked" : "";
   const locked = battle.outcome ? " disabled" : "";
-  const label = type === "slash" ? localized("Slash", "斬撃", "Atacar", "Frapper", "Atacar", "Angriff") : localized("Guard", "防御", "Defender", "Parer", "Defender", "Abwehr");
+  const label = type === "slash" ? localized("Slash", "斬撃", "Atacar", "Frapper", "Atacar", "Angriff", "공격") : localized("Guard", "防御", "Defender", "Parer", "Defender", "Abwehr", "방어");
   return '<label class="order"><input type="radio" name="order-' + lane + '" value="' + type +
     '" data-lane="' + lane + '"' + selected + locked + '><span>' + label + '<small>' + points + '</small></span></label>';
 }
 
 function render() {
-  const laneNames = localized(["Left lane", "Middle lane", "Right lane"], ["左列", "中央", "右列"], ["Izquierda", "Centro", "Derecha"], ["Gauche", "Centre", "Droite"], ["Esquerda", "Centro", "Direita"], ["Linke Spur", "Mitte", "Rechte Spur"]);
+  const laneNames = localized(["Left lane", "Middle lane", "Right lane"], ["左列", "中央", "右列"], ["Izquierda", "Centro", "Derecha"], ["Gauche", "Centre", "Droite"], ["Esquerda", "Centro", "Direita"], ["Linke Spur", "Mitte", "Rechte Spur"], ["왼쪽", "가운데", "오른쪽"]);
   lanes.innerHTML = battle.party.map((unit, lane) => '<section class="lane"><h3>' + laneNames[lane] + '</h3>' +
     unitCard(battle.foes[lane], "enemy") + unitCard(unit, "ally") +
-    '<fieldset class="orders"><legend>' + localized('Order for ' + unit.name, unit.name + 'への指示', 'Orden para ' + unit.name, 'Ordre pour ' + unit.name, 'Ordem para ' + unit.name, 'Befehl für ' + unit.name) + '</legend>' +
+    '<fieldset class="orders"><legend>' + localized('Order for ' + unit.name, unit.name + 'への指示', 'Orden para ' + unit.name, 'Ordre pour ' + unit.name, 'Ordem para ' + unit.name, 'Befehl für ' + unit.name, unit.name + '에게 지시') + '</legend>' +
     orderControl(lane, "slash", unit.attack) + orderControl(lane, "guard", "+" + guardAmount) + '</fieldset></section>').join("");
-  roundLabel.textContent = localized("Round " + battle.round + " of " + roundsAllowed, "第" + battle.round + "ラウンド / 全" + roundsAllowed + "ラウンド", "Ronda " + battle.round + " de " + roundsAllowed, "Tour " + battle.round + " sur " + roundsAllowed, "Rodada " + battle.round + " de " + roundsAllowed, "Runde " + battle.round + " von " + roundsAllowed);
+  roundLabel.textContent = localized("Round " + battle.round + " of " + roundsAllowed, "第" + battle.round + "ラウンド / 全" + roundsAllowed + "ラウンド", "Ronda " + battle.round + " de " + roundsAllowed, "Tour " + battle.round + " sur " + roundsAllowed, "Rodada " + battle.round + " de " + roundsAllowed, "Runde " + battle.round + " von " + roundsAllowed, battle.round + "라운드 / 총 " + roundsAllowed + "라운드");
   result.textContent = battle.message;
   result.dataset.kind = battle.outcome;
   const patreonDestination = battle.outcome ? resultLinks : patreonFooter;
   if (patreonActions.parentElement !== patreonDestination) patreonDestination.prepend(patreonActions);
   studioSupporter.hidden = !battle.outcome;
-  sharePuzzle.textContent = battle.outcome === "win" ? localized("Share your win", "勝利を共有", "Compartir victoria", "Partager la victoire", "Compartilhar a vitória", "Sieg teilen") : localized("Share puzzle", "ゲームを共有", "Compartir juego", "Partager le défi", "Compartilhar o desafio", "Rätsel teilen");
+  sharePuzzle.textContent = battle.outcome === "win" ? localized("Share your win", "勝利を共有", "Compartir victoria", "Partager la victoire", "Compartilhar a vitória", "Sieg teilen", "승리 결과 공유") : localized("Share puzzle", "ゲームを共有", "Compartir juego", "Partager le défi", "Compartilhar o desafio", "Rätsel teilen", "퍼즐 공유");
   events.replaceChildren(...battle.log.map((event) => {
     const item = document.createElement("li");
     item.textContent = event;
@@ -491,26 +493,26 @@ function updateActions() {
 
 sharePuzzle.addEventListener("click", async () => {
   let invitation = battle.outcome === "win"
-    ? localized("I kept all three recruits alive in Hold the Line. Can you?", "ホールド・ザ・ラインで新兵3人全員が生還。あなたも挑戦してみませんか？", "Salvé a los tres reclutas en Mantén la línea. ¿Puedes hacerlo tú?", "Les trois recrues ont survécu à Tenir la ligne. À votre tour !", "Salvei os três recrutas em Mantenha a linha. Você consegue?", "In Halt die Stellung haben bei mir alle drei Rekruten überlebt. Schaffst du das auch?")
-    : localized("Can you keep all three recruits alive in Hold the Line?", "ホールド・ザ・ラインで新兵3人全員を生還させられますか？", "¿Puedes salvar a los tres reclutas en Mantén la línea?", "Pouvez-vous sauver les trois recrues dans Tenir la ligne ?", "Você consegue salvar os três recrutas em Mantenha a linha?", "Kannst du in Halt die Stellung alle drei Rekruten retten?");
+    ? localized("I kept all three recruits alive in Hold the Line. Can you?", "ホールド・ザ・ラインで新兵3人全員が生還。あなたも挑戦してみませんか？", "Salvé a los tres reclutas en Mantén la línea. ¿Puedes hacerlo tú?", "Les trois recrues ont survécu à Tenir la ligne. À votre tour !", "Salvei os três recrutas em Mantenha a linha. Você consegue?", "In Halt die Stellung haben bei mir alle drei Rekruten überlebt. Schaffst du das auch?", "전선을 지켜라에서 신병 세 명을 모두 구했습니다. 도전해 보세요!")
+    : localized("Can you keep all three recruits alive in Hold the Line?", "ホールド・ザ・ラインで新兵3人全員を生還させられますか？", "¿Puedes salvar a los tres reclutas en Mantén la línea?", "Pouvez-vous sauver les trois recrues dans Tenir la ligne ?", "Você consegue salvar os três recrutas em Mantenha a linha?", "Kannst du in Halt die Stellung alle drei Rekruten retten?", "전선을 지켜라에서 신병 세 명을 모두 구할 수 있을까요?");
   if (isDaily && battle.outcome === "win") {
     const dayLabel = document.getElementById("puzzle-date").textContent;
     const attempts = localized(
       finishedDailyAttempts === 1 ? "1 attempt" : finishedDailyAttempts + " attempts",
       finishedDailyAttempts + "回",
       finishedDailyAttempts === 1 ? "1 intento" : finishedDailyAttempts + " intentos",
-      finishedDailyAttempts === 1 ? "1 essai" : finishedDailyAttempts + " essais", finishedDailyAttempts === 1 ? "1 tentativa" : finishedDailyAttempts + " tentativas", finishedDailyAttempts === 1 ? "einem Versuch" : finishedDailyAttempts + " Versuchen"
+      finishedDailyAttempts === 1 ? "1 essai" : finishedDailyAttempts + " essais", finishedDailyAttempts === 1 ? "1 tentativa" : finishedDailyAttempts + " tentativas", finishedDailyAttempts === 1 ? "einem Versuch" : finishedDailyAttempts + " Versuchen", finishedDailyAttempts + "번"
     );
     invitation = localized(
       "Hold the Line Daily · " + dayLabel + "\nSolved in " + attempts + ". All three recruits survived.",
       "ホールド・ザ・ライン 今日のパズル · " + dayLabel + "\n" + attempts + "でクリア。新兵3人全員が生還しました。",
       "Mantén la línea · Reto diario · " + dayLabel + "\nSalvé a los tres reclutas en " + attempts + ".",
-      "Tenir la ligne · Défi du jour · " + dayLabel + "\nRéussi en " + attempts + ". Les trois recrues ont survécu.", "Mantenha a linha · Desafio diário · " + dayLabel + "\nResolvi em " + attempts + ". Os três recrutas sobreviveram.", "Halt die Stellung · Tagesrätsel · " + dayLabel + "\nGelöst in " + attempts + ". Alle drei Rekruten haben überlebt."
+      "Tenir la ligne · Défi du jour · " + dayLabel + "\nRéussi en " + attempts + ". Les trois recrues ont survécu.", "Mantenha a linha · Desafio diário · " + dayLabel + "\nResolvi em " + attempts + ". Os três recrutas sobreviveram.", "Halt die Stellung · Tagesrätsel · " + dayLabel + "\nGelöst in " + attempts + ". Alle drei Rekruten haben überlebt.", "전선을 지켜라 · 오늘의 퍼즐 · " + dayLabel + "\n" + attempts + " 만에 성공! 신병 세 명이 모두 살아남았습니다."
     );
   }
-  const text = invitation + "\n\n" + localized("Free A Guild’s Tale devlogs: ", "A Guild’s Taleの無料開発日誌：", "Diario gratuito de A Guild’s Tale: ", "Journal gratuit d’A Guild’s Tale : ", "Diário gratuito de A Guild’s Tale: ", "Gratis-Entwicklertagebuch zu A Guild’s Tale: ") + patreonUrl;
-  const copy = invitation + "\n\n" + localized("Play the free puzzle: ", "無料で遊ぶ：", "Juega gratis: ", "Jouer gratuitement : ", "Jogue grátis: ", "Rätsel gratis spielen: ") + puzzleUrl + "\n" +
-    localized("Free devlogs: ", "無料開発日誌：", "Diario de desarrollo: ", "Journal gratuit : ", "Diário de desenvolvimento gratuito: ", "Gratis-Entwicklertagebuch: ") + patreonUrl;
+  const text = invitation + "\n\n" + localized("Free A Guild’s Tale devlogs: ", "A Guild’s Taleの無料開発日誌：", "Diario gratuito de A Guild’s Tale: ", "Journal gratuit d’A Guild’s Tale : ", "Diário gratuito de A Guild’s Tale: ", "Gratis-Entwicklertagebuch zu A Guild’s Tale: ", "A Guild’s Tale 무료 개발 일지: ") + patreonUrl;
+  const copy = invitation + "\n\n" + localized("Play the free puzzle: ", "無料で遊ぶ：", "Juega gratis: ", "Jouer gratuitement : ", "Jogue grátis: ", "Rätsel gratis spielen: ", "무료 퍼즐 플레이: ") + puzzleUrl + "\n" +
+    localized("Free devlogs: ", "無料開発日誌：", "Diario de desarrollo: ", "Journal gratuit : ", "Diário de desenvolvimento gratuito: ", "Gratis-Entwicklertagebuch: ", "무료 개발 일지: ") + patreonUrl;
   shareText.hidden = true;
   shareFeedback.textContent = "";
   shareTools.hidden = true;
@@ -527,11 +529,11 @@ sharePuzzle.addEventListener("click", async () => {
   shareTools.hidden = false;
   try {
     await navigator.clipboard.writeText(copy);
-    shareFeedback.textContent = localized("Share text copied.", "共有用の文章をコピーしました。", "Texto copiado.", "Texte à partager copié.", "Texto para compartilhar copiado.", "Text zum Teilen kopiert.");
+    shareFeedback.textContent = localized("Share text copied.", "共有用の文章をコピーしました。", "Texto copiado.", "Texte à partager copié.", "Texto para compartilhar copiado.", "Text zum Teilen kopiert.", "공유 문구를 복사했습니다.");
   } catch {
     shareText.value = copy;
     shareText.hidden = false;
-    shareFeedback.textContent = localized("Copy this text to share the puzzle and the devlogs.", "この文章をコピーして、ゲームと開発日誌を共有できます。", "Copia este texto para compartir el juego y el diario de desarrollo.", "Copiez ce texte pour partager le défi et le journal.", "Copie o texto para compartilhar o desafio e o diário.", "Kopiere den Text, um das Rätsel und das Entwicklertagebuch zu teilen.");
+    shareFeedback.textContent = localized("Copy this text to share the puzzle and the devlogs.", "この文章をコピーして、ゲームと開発日誌を共有できます。", "Copia este texto para compartir el juego y el diario de desarrollo.", "Copiez ce texte pour partager le défi et le journal.", "Copie o texto para compartilhar o desafio e o diário.", "Kopiere den Text, um das Rätsel und das Entwicklertagebuch zu teilen.", "퍼즐과 개발 일지를 공유하려면 문구를 복사하세요.");
     shareText.focus();
     shareText.select();
   }
@@ -551,9 +553,9 @@ copyPatreon.addEventListener("click", async () => {
   feedback.textContent = "";
   try {
     await navigator.clipboard.writeText(patreonUrl);
-    feedback.textContent = localized("Patreon link copied.", "Patreonリンクをコピーしました。", "Enlace de Patreon copiado.", "Lien Patreon copié.", "Link do Patreon copiado.", "Patreon-Link kopiert.");
+    feedback.textContent = localized("Patreon link copied.", "Patreonリンクをコピーしました。", "Enlace de Patreon copiado.", "Lien Patreon copié.", "Link do Patreon copiado.", "Patreon-Link kopiert.", "Patreon 링크를 복사했습니다.");
   } catch {
-    feedback.textContent = localized("Select and copy the Patreon link.", "Patreonリンクを選択してコピーしてください。", "Selecciona y copia el enlace de Patreon.", "Sélectionnez et copiez le lien Patreon.", "Selecione e copie o link do Patreon.", "Markiere und kopiere den Patreon-Link.");
+    feedback.textContent = localized("Select and copy the Patreon link.", "Patreonリンクを選択してコピーしてください。", "Selecciona y copia el enlace de Patreon.", "Sélectionnez et copiez le lien Patreon.", "Selecione e copie o link do Patreon.", "Markiere und kopiere den Patreon-Link.", "Patreon 링크를 선택해 복사하세요.");
     input.value = patreonUrl;
     input.hidden = false;
     input.focus();
