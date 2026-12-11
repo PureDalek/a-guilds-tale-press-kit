@@ -26,4 +26,16 @@
   <url><loc>https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-guard-showcase.html</loc></url>
   <url><loc>https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-board-testing.html</loc></url>
   <url><loc>https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-paper-puzzle.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url>
+    <loc>https://puredalek.github.io/a-guilds-tale-press-kit/android-trailer-thursday.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://puredalek.github.io/a-guilds-tale-press-kit/media/combat-three-lanes.png</video:thumbnail_loc>
+      <video:title>A Guild’s Tale Android gameplay</video:title>
+      <video:description>Watch three-lane combat, company recruitment, and a road encounter in 23 seconds of A Guild’s Tale Android closed-alpha gameplay.</video:description>
+      <video:content_loc>https://puredalek.github.io/a-guilds-tale-press-kit/media/a-guilds-tale-showcase-23s.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-01T06:22:13-08:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
