@@ -322,9 +322,9 @@ function startPage() {
       download.click();
       download.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
-      el("share-feedback").textContent = "Image ready. Use Share puzzle to send the playable link.";
+      el("share-feedback").textContent = "Image ready. Choose “" + el("share-game").textContent + "” to send the playable link.";
     } catch {
-      el("share-feedback").textContent = "Could not save the image. Use Share puzzle to send the link.";
+      el("share-feedback").textContent = "Could not save the image. You can still share the playable link.";
     } finally {
       button.disabled = false;
     }
