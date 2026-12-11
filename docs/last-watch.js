@@ -128,6 +128,57 @@ function chooseDay(now, raw) {
   return valid && raw >= LAST_WATCH_START && raw <= today ? raw : today;
 }
 
+async function renderChallengeCard({ dateText, result, patreon, portraits }) {
+  const sprite = new Image();
+  sprite.src = "media/combat-three-lanes.png";
+  await sprite.decode();
+
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1080;
+  const drawing = canvas.getContext("2d");
+  const backdrop = drawing.createLinearGradient(0, 0, 1080, 1080);
+  backdrop.addColorStop(0, "#34483a");
+  backdrop.addColorStop(1, "#10201c");
+  drawing.fillStyle = backdrop;
+  drawing.fillRect(0, 0, 1080, 1080);
+  drawing.strokeStyle = "#b49357";
+  drawing.lineWidth = 2;
+  drawing.strokeRect(31, 31, 1018, 1018);
+
+  drawing.textAlign = "center";
+  const caption = (text, y, font, color = "#f8e9ca") => {
+    drawing.font = font;
+    drawing.fillStyle = color;
+    drawing.fillText(text, 540, y, 950);
+  };
+  caption("A GUILD’S TALE", 97, "bold 27px Georgia", "#dfcb9f");
+  caption("Hold the Line", 183, "bold 76px Georgia");
+  caption("Last Watch", 263, "bold 74px Georgia", "#ffce73");
+  caption(dateText + " · Daily puzzle", 322, "34px Trebuchet MS");
+
+  portraits.forEach(({ position, widthPercent, heightPercent }, index) => {
+    const spriteWidth = sprite.naturalWidth * 100 / widthPercent;
+    const spriteHeight = sprite.naturalHeight * 100 / heightPercent;
+    const fromX = (sprite.naturalWidth - spriteWidth) * position[0] / 100;
+    const fromY = (sprite.naturalHeight - spriteHeight) * position[1] / 100;
+    const toX = 69 + index * 322;
+    const inset = spriteWidth * 0.055;
+    drawing.drawImage(sprite, fromX + inset, fromY, spriteWidth - 2 * inset, spriteHeight, toX, 376, 298, 215);
+    drawing.strokeRect(toX, 376, 298, 215);
+  });
+
+  caption(result, 692, "bold 45px Georgia", "#ffce73");
+  caption("One Guard per round. Two recruits Slash.", 762, "38px Trebuchet MS");
+  caption("Can you bring all three home?", 823, "38px Trebuchet MS");
+  drawing.beginPath();
+  drawing.moveTo(123, 883);
+  drawing.lineTo(957, 883);
+  drawing.stroke();
+  caption("Free devlogs from Massassa Studio", 941, "30px Trebuchet MS");
+  caption(patreon.replace(/^https:\/\/(www\.)?/, ""), 994, "bold 42px Trebuchet MS", "#ffce73");
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+}
+
 function startPage() {
   const el = (id) => document.getElementById(id);
   const today = new Date();
@@ -247,6 +298,35 @@ function startPage() {
       el("share-feedback").textContent = "Copy the text to share your puzzle and the devlogs.";
       el("share-text").focus();
       el("share-text").select();
+    }
+  });
+
+  el("save-card").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    const result = battle.verdict === "win" ?
+      "Solved in " + attempts + (attempts === 1 ? " attempt" : " attempts") : "Two rounds to win";
+    const portraits = [...el("lanes").querySelectorAll(".ally .portrait")].map((portrait) => {
+      const style = getComputedStyle(portrait);
+      const [widthPercent, heightPercent] = style.backgroundSize.split(" ").map(parseFloat);
+      return { position: style.backgroundPosition.split(" ").map(parseFloat), widthPercent, heightPercent };
+    });
+    button.disabled = true;
+    try {
+      const card = await renderChallengeCard({ dateText, result, patreon, portraits });
+      if (!card) throw Error("Image encoding failed");
+      const url = URL.createObjectURL(card);
+      const download = document.createElement("a");
+      download.href = url;
+      download.download = "last-watch-" + day + ".png";
+      document.body.append(download);
+      download.click();
+      download.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      el("share-feedback").textContent = "Image ready. Use Share puzzle to send the playable link.";
+    } catch {
+      el("share-feedback").textContent = "Could not save the image. Use Share puzzle to send the link.";
+    } finally {
+      button.disabled = false;
     }
   });
 
