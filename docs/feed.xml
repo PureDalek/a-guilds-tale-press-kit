@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>A Guild’s Tale press updates</title>
   <id>https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml</id>
-  <updated>2026-12-11T00:13:17Z</updated>
+  <updated>2026-12-11T00:34:27Z</updated>
   <subtitle>Gameplay clips and development updates for Massassa Studio’s turn-based tactics roguelite for Android.</subtitle>
   <category term="Indie games"/>
   <category term="Game development"/>
@@ -12,6 +12,17 @@
   <link rel="self" type="application/atom+xml" href="https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <entry xml:lang="ko">
+    <title>전선을 지켜라를 한국어로 플레이하세요</title>
+    <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line-korean.html"/>
+    <id>https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line-korean.html</id>
+    <published>2026-12-11T00:34:27Z</published>
+    <updated>2026-12-11T00:34:27Z</updated>
+    <category term="Browser games"/>
+    <category term="Korean"/>
+    <summary>신병 세 명, 두 라운드. 무료 전술 퍼즐 ‘전선을 지켜라’를 한국어로 플레이하세요.</summary>
+    <content type="html">&lt;p&gt;맞은편 줄에 적이 없으면 가장 가까운 적을 공격합니다. 거리가 같으면 왼쪽을 먼저 노립니다. 매일 한국 시간 오전 9시에 새 퍼즐이 열립니다.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/hold-the-line.html?challenge=daily&amp;amp;lang=ko&quot;&gt;오늘의 퍼즐 플레이&lt;/a&gt; · &lt;a href=&quot;https://www.patreon.com/massassastudio&quot;&gt;Patreon 무료 개발 일지 (영어)&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry xml:lang="de">
     <title>Halt die Stellung ist jetzt auf Deutsch spielbar</title>
     <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/halt-die-stellung.html"/>
