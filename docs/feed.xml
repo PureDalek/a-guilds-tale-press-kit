@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>A Guild’s Tale press updates</title>
   <id>https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml</id>
-  <updated>2026-12-11T01:41:08Z</updated>
+  <updated>2026-12-11T02:11:45Z</updated>
   <subtitle>Gameplay clips and development updates for Massassa Studio’s turn-based tactics roguelite for Android.</subtitle>
   <category term="Indie games"/>
   <category term="Game development"/>
@@ -12,6 +12,17 @@
   <link rel="self" type="application/atom+xml" href="https://puredalek.github.io/a-guilds-tale-press-kit/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <entry xml:lang="en">
+    <title>How we test a new Last Watch puzzle every day</title>
+    <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-board-testing.html"/>
+    <id>https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-board-testing.html</id>
+    <published>2026-12-11T02:03:20Z</published>
+    <updated>2026-12-11T02:03:20Z</updated>
+    <category term="Game development"/>
+    <category term="Turn-based tactics"/>
+    <summary>How Massassa Studio tests the nine possible Guard orders in its two-round daily browser tactics puzzle.</summary>
+    <content type="html">&lt;p&gt;With three Guard choices in each of two rounds, we check up to nine orders for every new daily board. Play the first board, then tell us which clue helped you decide who Guards.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://puredalek.github.io/a-guilds-tale-press-kit/last-watch.html?day=2026-12-11&quot;&gt;Play the first Last Watch board&lt;/a&gt; · &lt;a href=&quot;https://www.patreon.com/massassastudio&quot;&gt;Read free devlogs on Patreon&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry xml:lang="en">
     <title>Who gets the Guard? A Last Watch gameplay clip</title>
     <link rel="alternate" type="text/html" href="https://puredalek.github.io/a-guilds-tale-press-kit/last-watch-guard-showcase.html"/>
