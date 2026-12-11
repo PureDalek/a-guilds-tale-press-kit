@@ -200,6 +200,27 @@ function startPage() {
   el("today-link").href = canonical.href;
   el("today-link").hidden = day === today.toISOString().slice(0, 10);
   const footer = el("patreon-actions").parentElement;
+  const copyPatreon = el("copy-patreon");
+  const patreonTools = el("patreon-tools");
+  const patreonFeedback = el("patreon-feedback");
+  const patreonUrl = el("patreon-url");
+  if (copyPatreon) copyPatreon.hidden = window.self === window.top;
+
+  copyPatreon?.addEventListener("click", async () => {
+    patreonTools.hidden = false;
+    patreonUrl.hidden = true;
+    patreonFeedback.textContent = "";
+    try {
+      await navigator.clipboard.writeText(patreon);
+      patreonFeedback.textContent = "Patreon link copied.";
+    } catch {
+      patreonUrl.value = patreon;
+      patreonUrl.hidden = false;
+      patreonFeedback.textContent = "Copy the link and open it in a new tab.";
+      patreonUrl.focus();
+      patreonUrl.select();
+    }
+  });
 
   function unitCard(unit, side) {
     const condition = unit.hp ? unit.hp + "/" + unit.maxHp + " HP" : "Fallen";
@@ -268,6 +289,7 @@ function startPage() {
     guardLane = null;
     el("share-feedback").textContent = "";
     el("share-text").hidden = true;
+    if (patreonTools) patreonTools.hidden = true;
     render();
     el("lanes").querySelector("input").focus();
   });
